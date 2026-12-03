@@ -1,4 +1,5 @@
 import { pool, query } from "@/lib/db";
+import { anyAnswered, EFFORT_FIELDS, PSYCHOGRAPHIC_FIELDS } from "./answered";
 import type { FullScoring } from "./scoring";
 import type { PriorityMatrixResult } from "./effortScore";
 
@@ -33,6 +34,13 @@ export async function finalizeSubmission(
       await client.query("rollback");
       return null;
     }
+
+    // Unanswered psychographic or effort questions (always the case on the
+    // Quick Risk Check) store as not answered rather than as defaults that
+    // would read like real results. psychographic_* columns are NOT NULL.
+    const psyAnswered = anyAnswered(data, PSYCHOGRAPHIC_FIELDS);
+    const effortAnswered = anyAnswered(data, EFFORT_FIELDS);
+    const effortOrNull = (v: number) => (effortAnswered ? v : null);
 
     const email = typeof data.email === "string" ? data.email : null;
     const firstName = typeof data.first_name === "string" ? data.first_name : null;
@@ -74,16 +82,16 @@ export async function finalizeSubmission(
         scoring.situationFactor,
         JSON.stringify(scoring.toleranceBreakdown),
         JSON.stringify(scoring.situationBreakdown),
-        scoring.psychographic.archetype,
-        scoring.psychographic.performanceScore,
-        scoring.psychographic.contactScore,
-        JSON.stringify(scoring.psychographic.breakdown),
-        priorityMatrix.quadrant,
-        priorityMatrix.effort.servicesScore,
-        priorityMatrix.effort.involvementScore,
-        priorityMatrix.effort.contactFrequencyScore,
-        priorityMatrix.effort.accountCheckingScore,
-        priorityMatrix.effort.totalEffortScore,
+        psyAnswered ? scoring.psychographic.archetype : "Not answered",
+        psyAnswered ? scoring.psychographic.performanceScore : 0,
+        psyAnswered ? scoring.psychographic.contactScore : 0,
+        JSON.stringify(psyAnswered ? scoring.psychographic.breakdown : {}),
+        effortAnswered ? priorityMatrix.quadrant : null,
+        effortOrNull(priorityMatrix.effort.servicesScore),
+        effortOrNull(priorityMatrix.effort.involvementScore),
+        effortOrNull(priorityMatrix.effort.contactFrequencyScore),
+        effortOrNull(priorityMatrix.effort.accountCheckingScore),
+        effortOrNull(priorityMatrix.effort.totalEffortScore),
         priorityMatrix.aum.aumBucket,
         priorityMatrix.aum.aumRangeLabel,
         priorityMatrix.aum.aumScore,
