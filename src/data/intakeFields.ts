@@ -70,6 +70,11 @@ export const STATIC_FIELD_NAMES = [
   "investing_values", "values_notes",
   "referral_source", "referral_name", "referral_other",
   "other_notes",
+
+  // Path chosen on the welcome step: "quick" (Quick Risk Check) or "full"
+  // (Full Financial Profile). Metadata about the form, not an answer; both
+  // paths use the field names above, so answers carry over on a switch.
+  "intake_path",
 ] as const;
 
 export type StaticFieldName = (typeof STATIC_FIELD_NAMES)[number];
@@ -103,5 +108,6 @@ export const MULTI_VALUE_FIELD_NAMES: readonly StaticFieldName[] = [
   "services_desired",
 ];
 
-export const SECTION_IDS = ["consent", "welcome", "1", "2", "3", "4", "5", "6", "7"] as const;
+// "q1"-"q3" are the Quick Risk Check steps; "1"-"7" the Full Financial Profile.
+export const SECTION_IDS = ["consent", "welcome", "1", "2", "3", "4", "5", "6", "7", "q1", "q2", "q3"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];

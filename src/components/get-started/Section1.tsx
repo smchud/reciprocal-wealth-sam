@@ -16,6 +16,7 @@ import {
   helpClass,
   inputClass,
 } from "./fields";
+import { MARITAL_OPTIONS } from "./options";
 
 const COUNTRY_OPTIONS = [
   { value: "USA", label: "U.S.A." },
@@ -23,14 +24,6 @@ const COUNTRY_OPTIONS = [
   { value: "United Kingdom", label: "United Kingdom" },
   { value: "Australia", label: "Australia" },
   { value: "Other", label: "Other" },
-];
-
-const MARITAL_OPTIONS = [
-  { value: "single", label: "Single" },
-  { value: "married", label: "Married or domestic partnership" },
-  { value: "divorced", label: "Divorced or separated" },
-  { value: "widowed", label: "Widowed" },
-  { value: "no_say", label: "Prefer not to say" },
 ];
 
 // Only "yes" reveals the child name/DOB fields below - "yes_private" is for

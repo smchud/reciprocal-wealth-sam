@@ -1,4 +1,5 @@
 import PDFDocument from "pdfkit";
+import { anyAnswered, EFFORT_FIELDS, PSYCHOGRAPHIC_FIELDS } from "./answered";
 import { fieldLabel, formatValue } from "./answerLabels";
 import type { FullScoring } from "./scoring";
 import type { PriorityMatrixResult } from "./effortScore";
@@ -165,6 +166,14 @@ export function generateSummaryPdf(
   doc.moveDown(0.3);
   doc.fontSize(10).font("Helvetica").fillColor("#666666");
   doc.text(`Submitted: ${submittedAt.toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" })}`);
+  // Archetype and effort print only when their questions were answered;
+  // otherwise the defaults would read as real results. Checked by answers,
+  // not path, so answers carried over from a path switch still print.
+  const quick = data.intake_path === "quick";
+  const notAsked = quick ? "not asked on the Quick Risk Check" : "not answered";
+  const psyAnswered = anyAnswered(data, PSYCHOGRAPHIC_FIELDS);
+  const effortAnswered = anyAnswered(data, EFFORT_FIELDS);
+  doc.text(`Path: ${quick ? "Quick Risk Check" : "Full Financial Profile"}`);
   doc.fillColor("#000000");
   doc.moveDown(1);
 
@@ -195,31 +204,41 @@ export function generateSummaryPdf(
     `Components — tolerance: ${scoring.toleranceScore}, age factor: ${scoring.ageFactor}, situation factor: ${scoring.situationFactor} (blend 60/20/20)`
   );
   doc.moveDown(0.3);
-  doc.font("Helvetica-Bold").text(`Psychographic archetype: ${scoring.psychographic.archetype}`);
-  doc
-    .font("Helvetica")
-    .text(scoring.psychographic.description)
-    .text(
-      `Performance axis: ${scoring.psychographic.performanceScore >= 0 ? "+" : ""}${scoring.psychographic.performanceScore} · Contact axis: ${scoring.psychographic.contactScore >= 0 ? "+" : ""}${scoring.psychographic.contactScore}`
-    );
+  if (!psyAnswered) {
+    doc.font("Helvetica-Bold").text(`Psychographic archetype: ${notAsked}`);
+  } else {
+    doc.font("Helvetica-Bold").text(`Psychographic archetype: ${scoring.psychographic.archetype}`);
+    doc
+      .font("Helvetica")
+      .text(scoring.psychographic.description)
+      .text(
+        `Performance axis: ${scoring.psychographic.performanceScore >= 0 ? "+" : ""}${scoring.psychographic.performanceScore} · Contact axis: ${scoring.psychographic.contactScore >= 0 ? "+" : ""}${scoring.psychographic.contactScore}`
+      );
+  }
   doc.moveDown(0.5);
 
   doc.fontSize(11).font("Helvetica-Bold").fillColor("#0F6E56").text("Priority quadrant");
   doc.fillColor("#000000").fontSize(10).font("Helvetica");
   doc.moveDown(0.2);
-  doc.font("Helvetica-Bold").text(`Quadrant: ${priorityMatrix.quadrant}`);
+  doc
+    .font("Helvetica-Bold")
+    .text(effortAnswered ? `Quadrant: ${priorityMatrix.quadrant}` : `Quadrant: not set (effort ${notAsked})`);
   doc.font("Helvetica").text(
     `AUM score: ${priorityMatrix.aum.aumScore} (${priorityMatrix.aum.aumRangeLabel})`
   );
-  doc
-    .font("Helvetica-Bold")
-    .text(`Effort score: ${priorityMatrix.effort.totalEffortScore} / 100 — ${priorityMatrix.effort.effortTier}`);
-  doc
-    .font("Helvetica")
-    .text(
-      `Components — services: ${priorityMatrix.effort.servicesScore}, involvement: ${priorityMatrix.effort.involvementScore}, ` +
-        `contact frequency: ${priorityMatrix.effort.contactFrequencyScore}, account checking: ${priorityMatrix.effort.accountCheckingScore}`
-    );
+  if (!effortAnswered) {
+    doc.font("Helvetica-Bold").text(`Effort score: ${notAsked}`);
+  } else {
+    doc
+      .font("Helvetica-Bold")
+      .text(`Effort score: ${priorityMatrix.effort.totalEffortScore} / 100 — ${priorityMatrix.effort.effortTier}`);
+    doc
+      .font("Helvetica")
+      .text(
+        `Components — services: ${priorityMatrix.effort.servicesScore}, involvement: ${priorityMatrix.effort.involvementScore}, ` +
+          `contact frequency: ${priorityMatrix.effort.contactFrequencyScore}, account checking: ${priorityMatrix.effort.accountCheckingScore}`
+      );
+  }
   doc.moveDown(1);
 
   function printField(fieldName: string) {
@@ -255,7 +274,9 @@ export function generateSummaryPdf(
   sectionHeading(SECTION_FIELDS[2].title);
   printField("investable_assets");
   doc.moveDown(0.2);
-  doc.font("Helvetica-Bold").text("Asset distribution:");
+  if (ASSET_ROWS.some((row) => data[`assets_${row.key}_value`] || data[`assets_${row.key}_where`])) {
+    doc.font("Helvetica-Bold").text("Asset distribution:");
+  }
   ASSET_ROWS.forEach((row) => {
     const value = data[`assets_${row.key}_value`];
     const where = data[`assets_${row.key}_where`];
@@ -269,18 +290,22 @@ export function generateSummaryPdf(
   sectionHeading(SECTION_FIELDS[3].title);
   SECTION_FIELDS[3].fields.forEach(printField);
 
-  // Section 5
-  sectionHeading(SECTION_FIELDS[4].title);
-  SECTION_FIELDS[4].fields.forEach(printField);
+  // Section 5 (not asked on the quick path, but kept if carried over)
+  if (!quick || anyAnswered(data, SECTION_FIELDS[4].fields)) {
+    sectionHeading(SECTION_FIELDS[4].title);
+    SECTION_FIELDS[4].fields.forEach(printField);
+  }
 
   // Section 6 note - full item-level answers stay in tolerance_breakdown
   // (advisor-only, stored in the DB record) rather than repeated here.
   sectionHeading("Section 6 — Risk");
   doc.font("Helvetica").text("See risk score and breakdown above.");
 
-  // Section 7
-  sectionHeading(SECTION_FIELDS[5].title);
-  SECTION_FIELDS[5].fields.forEach(printField);
+  // Section 7 (not asked on the quick path, but kept if carried over)
+  if (!quick || anyAnswered(data, SECTION_FIELDS[5].fields)) {
+    sectionHeading(SECTION_FIELDS[5].title);
+    SECTION_FIELDS[5].fields.forEach(printField);
+  }
 
   doc.end();
   return done;
