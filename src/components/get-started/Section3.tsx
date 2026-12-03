@@ -7,38 +7,41 @@ import {
   RadioGroup,
   Conditional,
   QuestionBlock,
-  labelClass,
-  helpClass,
+  GroupLabel,
   inputClass,
 } from "./fields";
-import { INVESTABLE_ASSETS_OPTIONS, EMERGENCY_FUND_OPTIONS, SAVINGS_RATE_OPTIONS } from "./options";
+import {
+  INVESTABLE_ASSETS_OPTIONS,
+  EMERGENCY_FUND_OPTIONS,
+  SAVINGS_RATE_OPTIONS,
+  INHERITANCE_MAGNITUDE_OPTIONS,
+} from "@/data/get-started-options";
 
 const ASSET_ROWS = [
-  { key: "cash", label: "Checking / savings / money market" },
-  { key: "taxable", label: "Taxable brokerage" },
+  { key: "cash", label: "Checking / Savings / Money Market" },
+  { key: "taxable", label: "Taxable Brokerage" },
   { key: "401k", label: "401(k) / 403(b) / 457(b)" },
   { key: "ira_trad", label: "Traditional / Rollover IRA" },
   { key: "ira_roth", label: "Roth IRA" },
   { key: "ira_other", label: "Other IRA: SIMPLE / SEP" },
-  { key: "529", label: "529 plans" },
-  { key: "equity", label: "Employer equity (RSUs, options, ESPP)" },
-  { key: "other", label: "Other: privates, alternatives, crypto, etc." },
+  { key: "529", label: "529 Plans" },
+  { key: "equity", label: "Employer Equity (RSUs, Options, ESPP)" },
+  { key: "other", label: "Other: Privates, Alternatives, Crypto" },
+];
+
+const LIABILITY_ROWS = [
+  { key: "liab_mortgage", label: "Mortgage" },
+  { key: "liab_student", label: "Student Loans" },
+  { key: "liab_auto", label: "Auto / Personal Loans" },
+  { key: "liab_cc", label: "Credit Card Debt" },
 ];
 
 const INHERITANCE_OPTIONS = [
-  { value: "yes_10", label: "Yes — within the next 10 years" },
-  { value: "yes_later", label: "Yes — likely 10+ years out" },
-  { value: "possible", label: "Possibly, but uncertain in size or timing" },
+  { value: "yes_10", label: "Yes — within 10 years" },
+  { value: "yes_later", label: "Yes — more than 10 years out" },
+  { value: "possible", label: "Possibly, but the size or timing is uncertain" },
   { value: "no", label: "No" },
   { value: "no_say", label: "Prefer not to say" },
-];
-
-const INHERITANCE_MAGNITUDE_OPTIONS = [
-  { value: "lt_250k", label: "Under $250,000" },
-  { value: "250k_1M", label: "$250,000 – $1,000,000" },
-  { value: "1M_5M", label: "$1,000,000 – $5,000,000" },
-  { value: "gt_5M", label: "Over $5,000,000" },
-  { value: "unknown", label: "Don't know / prefer not to say" },
 ];
 
 interface SectionProps {
@@ -57,8 +60,8 @@ export default function Section3({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="investable_assets"
-          label="Approximate investable assets"
-          help="Investments, retirement accounts, cash above an emergency fund — exclude home equity."
+          label="Approximate Investable Assets"
+          help="Investments, retirement accounts and cash beyond an emergency fund. Exclude home equity."
           value={getStr(data, "investable_assets")}
           onChange={setField}
           options={INVESTABLE_ASSETS_OPTIONS}
@@ -66,27 +69,32 @@ export default function Section3({ data, setField }: SectionProps) {
       </QuestionBlock>
 
       <QuestionBlock>
-        <label className={labelClass}>Roughly, how are these assets distributed today?</label>
-        <p className={helpClass}>Best estimates — totals don&rsquo;t need to be exact. Leave blank what doesn&rsquo;t apply.</p>
+        <GroupLabel>Roughly, how are these assets distributed today?</GroupLabel>
+        <p className="text-xs text-stone leading-relaxed mb-1">
+          Best estimates are fine. Leave blank what doesn&rsquo;t apply.
+        </p>
+        <p className="text-xs text-stone leading-relaxed mb-3">
+          If you&rsquo;d rather upload statements securely, you can leave blank and do that at the end.
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm min-w-[520px]">
             <thead>
               <tr className="border-b border-near-black/10">
                 <th className="text-left pb-2 text-[11px] uppercase tracking-wide text-stone font-semibold">
-                  Account type
+                  Account Type
                 </th>
                 <th className="text-left pb-2 text-[11px] uppercase tracking-wide text-stone font-semibold">
-                  Approx. value
+                  Approximate Value
                 </th>
-                <th className="text-left pb-2 text-[11px] uppercase tracking-wide text-stone font-normal italic">
-                  Held where (optional)
+                <th className="text-left pb-2 text-[11px] uppercase tracking-wide text-stone font-semibold">
+                  Held Where
                 </th>
               </tr>
             </thead>
             <tbody>
               {ASSET_ROWS.map((row) => (
-                <tr key={row.key} className="border-b border-near-black/10">
-                  <td className="py-2 pr-3 font-medium text-near-black w-[32%]">{row.label}</td>
+                <tr key={row.key} className="border-b border-near-black/5">
+                  <td className="py-2 pr-3 text-near-black whitespace-nowrap">{row.label}</td>
                   <td className="py-2 pr-3">
                     <input
                       className={inputClass}
@@ -111,7 +119,7 @@ export default function Section3({ data, setField }: SectionProps) {
         <Conditional show={assetsOtherValue.trim() !== ""}>
           <TextField
             name="assets_other_specify"
-            label='You entered a value under "Other" — please specify what those assets are.'
+            label="What Are the “Other” Assets?"
             value={getStr(data, "assets_other_specify")}
             onChange={setField}
           />
@@ -119,51 +127,26 @@ export default function Section3({ data, setField }: SectionProps) {
       </QuestionBlock>
 
       <QuestionBlock>
-        <label className={labelClass}>Major liabilities — approximate balances</label>
+        <GroupLabel>Major Liabilities (Approximate Balances)</GroupLabel>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
-          <div>
-            <label className="block text-xs text-stone mb-1.5">Mortgage</label>
-            <input
-              className={inputClass}
-              placeholder="$"
-              value={getStr(data, "liab_mortgage")}
-              onChange={(e) => setField("liab_mortgage", e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="block text-xs text-stone mb-1.5">Student loans</label>
-            <input
-              className={inputClass}
-              placeholder="$"
-              value={getStr(data, "liab_student")}
-              onChange={(e) => setField("liab_student", e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="block text-xs text-stone mb-1.5">Auto / personal loans</label>
-            <input
-              className={inputClass}
-              placeholder="$"
-              value={getStr(data, "liab_auto")}
-              onChange={(e) => setField("liab_auto", e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="block text-xs text-stone mb-1.5">Credit card debt</label>
-            <input
-              className={inputClass}
-              placeholder="$"
-              value={getStr(data, "liab_cc")}
-              onChange={(e) => setField("liab_cc", e.target.value)}
-            />
-          </div>
+          {LIABILITY_ROWS.map((row) => (
+            <div key={row.key}>
+              <label className="block text-xs text-stone mb-1.5">{row.label}</label>
+              <input
+                className={inputClass}
+                placeholder="$"
+                value={getStr(data, row.key)}
+                onChange={(e) => setField(row.key, e.target.value)}
+              />
+            </div>
+          ))}
         </div>
       </QuestionBlock>
 
       <QuestionBlock>
         <RadioGroup
           name="emergency_fund"
-          label="Do you have cash on hand to cover 3–6 months of expenses?"
+          label="Do you have cash to cover 3–6 months of expenses?"
           value={emergencyFund}
           onChange={setField}
           options={EMERGENCY_FUND_OPTIONS}
@@ -171,8 +154,8 @@ export default function Section3({ data, setField }: SectionProps) {
         <Conditional show={emergencyFund === "no" || emergencyFund === "unsure"}>
           <TextField
             name="cash_balance"
-            label="Approximately how much do you have in your current cash balance?"
-            help="Savings, checking, money market — a rough figure is fine."
+            label="About how much cash do you have?"
+            help="Checking, savings and money market. A rough figure is fine."
             placeholder="$"
             value={getStr(data, "cash_balance")}
             onChange={setField}
@@ -184,7 +167,7 @@ export default function Section3({ data, setField }: SectionProps) {
         <RadioGroup
           name="savings_rate_pretax"
           label="What % of your pre-tax household income do you save for retirement annually?"
-          help="e.g., 401-K or comparable pre-tax retirement plan"
+          help="A 401(k) or similar pre-tax plan."
           value={getStr(data, "savings_rate_pretax")}
           onChange={setField}
           options={SAVINGS_RATE_OPTIONS}
@@ -195,7 +178,7 @@ export default function Section3({ data, setField }: SectionProps) {
         <RadioGroup
           name="savings_rate_posttax"
           label="What % of your after-tax household income do you save annually?"
-          help="e.g., savings, brokerage, Roth IRA, or 529"
+          help="Savings, brokerage, a Roth IRA or a 529."
           value={getStr(data, "savings_rate_posttax")}
           onChange={setField}
           options={SAVINGS_RATE_OPTIONS}
@@ -205,7 +188,7 @@ export default function Section3({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="inheritance"
-          label="Do you anticipate receiving a meaningful inheritance, family gift, or tax-free transfer from family?"
+          label="Do you expect a meaningful inheritance or family gift?"
           value={inheritance}
           onChange={setField}
           options={INHERITANCE_OPTIONS}
@@ -213,7 +196,7 @@ export default function Section3({ data, setField }: SectionProps) {
         <Conditional show={["yes_10", "yes_later", "possible"].includes(inheritance)}>
           <RadioGroup
             name="inheritance_magnitude"
-            label="Approximate magnitude"
+            label="Approximate Amount"
             value={getStr(data, "inheritance_magnitude")}
             onChange={setField}
             options={INHERITANCE_MAGNITUDE_OPTIONS}

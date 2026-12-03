@@ -10,10 +10,15 @@ import {
   CheckboxGroup,
   Conditional,
   QuestionBlock,
-  labelClass,
+  GroupLabel,
   subLabelClass,
 } from "./fields";
-import { INCOME_RANGE_OPTIONS, INCOME_STABILITY_OPTIONS } from "./options";
+import {
+  INCOME_RANGE_OPTIONS,
+  INCOME_STABILITY_OPTIONS,
+  RETIRE_HORIZON_OPTIONS,
+  EQUITY_PCT_OPTIONS,
+} from "@/data/get-started-options";
 
 const INDUSTRY_OPTIONS = [
   { value: "", label: "Select…" },
@@ -44,31 +49,17 @@ const EDUCATION_OPTIONS = [
   { value: "na", label: "N/A" },
 ];
 
+// Select-all list, so each source is distinct: salary, bonus and equity are
+// separate items rather than "salary" and "salary plus bonus".
 const INCOME_SOURCES_OPTIONS = [
   { value: "salary", label: "Salary (W-2)" },
-  { value: "salary_bonus", label: "Salary plus annual bonus" },
-  { value: "equity", label: "Significant equity comp (RSUs, options, ESPP)" },
-  { value: "self_employed", label: "Self-employed / 1099 / partnership income" },
-  { value: "business_owner", label: "Business owner — distributions / K-1" },
-  { value: "carry", label: "Carry / deferred comp" },
-  { value: "retired", label: "Retired — drawing from portfolio / pension / Social Security" },
+  { value: "salary_bonus", label: "Annual bonus" },
+  { value: "equity", label: "Equity compensation (RSUs, options, ESPP)" },
+  { value: "self_employed", label: "Self-employment (1099)" },
+  { value: "business_owner", label: "Business ownership — distributions or K-1" },
+  { value: "carry", label: "Carried interest or deferred compensation" },
+  { value: "retired", label: "Retirement income — portfolio, pension or Social Security" },
   { value: "other", label: "Other" },
-];
-
-const RETIRE_HORIZON_OPTIONS = [
-  { value: "already", label: "Already retired" },
-  { value: "lt_5", label: "Within 5 years" },
-  { value: "5_15", label: "5–15 years" },
-  { value: "15_25", label: "15–25 years" },
-  { value: "gt_25", label: "25+ years / not anytime soon" },
-  { value: "never", label: "I don't plan to fully retire" },
-];
-
-const EQUITY_PCT_OPTIONS = [
-  { value: "lt_10", label: "Less than 10%" },
-  { value: "10_25", label: "10–25%" },
-  { value: "25_50", label: "25–50%" },
-  { value: "gt_50", label: "More than 50%" },
 ];
 
 interface SectionProps {
@@ -84,23 +75,22 @@ export default function Section2({ data, setField }: SectionProps) {
   return (
     <div>
       <QuestionBlock>
-        <TextField
-          name="occupation"
-          label="Occupation / job title"
-          value={getStr(data, "occupation")}
-          onChange={setField}
-          placeholder="N/A if retired"
-        />
-      </QuestionBlock>
-
-      <QuestionBlock>
-        <TextField
-          name="employer"
-          label="Current employer"
-          value={getStr(data, "employer")}
-          onChange={setField}
-          placeholder="N/A if retired"
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <TextField
+            name="occupation"
+            label="Occupation"
+            value={getStr(data, "occupation")}
+            onChange={setField}
+            placeholder="N/A if retired"
+          />
+          <TextField
+            name="employer"
+            label="Employer"
+            value={getStr(data, "employer")}
+            onChange={setField}
+            placeholder="N/A if retired"
+          />
+        </div>
       </QuestionBlock>
 
       <QuestionBlock>
@@ -116,37 +106,36 @@ export default function Section2({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="education"
-          label="Highest level of education"
+          label="Highest Level of Education"
           value={getStr(data, "education")}
           onChange={setField}
           options={EDUCATION_OPTIONS}
         />
       </QuestionBlock>
 
-      <Conditional show={maritalStatus === "married"}>
+      {maritalStatus === "married" && (
         <QuestionBlock>
-          <label className={labelClass}>Your spouse or partner</label>
-          <p className="text-xs text-stone mb-3">
-            Same four questions, for the person you plan with — all optional.
-          </p>
+          <GroupLabel>Your Spouse or Partner</GroupLabel>
           <div className="space-y-4">
-            <div>
-              <label className={subLabelClass}>Occupation / job title</label>
-              <TextField
-                name="partner_occupation"
-                value={getStr(data, "partner_occupation")}
-                onChange={setField}
-                placeholder="N/A if retired"
-              />
-            </div>
-            <div>
-              <label className={subLabelClass}>Current employer</label>
-              <TextField
-                name="partner_employer"
-                value={getStr(data, "partner_employer")}
-                onChange={setField}
-                placeholder="N/A if retired"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className={subLabelClass}>Occupation</label>
+                <TextField
+                  name="partner_occupation"
+                  value={getStr(data, "partner_occupation")}
+                  onChange={setField}
+                  placeholder="N/A if retired"
+                />
+              </div>
+              <div>
+                <label className={subLabelClass}>Employer</label>
+                <TextField
+                  name="partner_employer"
+                  value={getStr(data, "partner_employer")}
+                  onChange={setField}
+                  placeholder="N/A if retired"
+                />
+              </div>
             </div>
             <div>
               <label className={subLabelClass}>Industry</label>
@@ -158,7 +147,7 @@ export default function Section2({ data, setField }: SectionProps) {
               />
             </div>
             <div>
-              <label className={subLabelClass}>Highest level of education</label>
+              <label className={subLabelClass}>Highest Level of Education</label>
               <RadioGroup
                 name="partner_education"
                 value={getStr(data, "partner_education")}
@@ -168,12 +157,12 @@ export default function Section2({ data, setField }: SectionProps) {
             </div>
           </div>
         </QuestionBlock>
-      </Conditional>
+      )}
 
       <QuestionBlock>
         <CheckboxGroup
           name="income_sources"
-          label="How would you describe your household income source(s)?"
+          label="Household Income Sources"
           help="Select all that apply."
           value={incomeSources}
           onChange={setField}
@@ -182,7 +171,7 @@ export default function Section2({ data, setField }: SectionProps) {
         <Conditional show={incomeSources.includes("other")}>
           <TextField
             name="income_sources_other"
-            label="Please specify"
+            label="Please Specify"
             value={getStr(data, "income_sources_other")}
             onChange={setField}
           />
@@ -190,7 +179,7 @@ export default function Section2({ data, setField }: SectionProps) {
         <Conditional show={incomeSources.includes("equity")}>
           <RadioGroup
             name="equity_pct"
-            label="Approximately what % of your annual compensation comes as equity?"
+            label="About what share of your pay comes as equity?"
             value={getStr(data, "equity_pct")}
             onChange={setField}
             options={EQUITY_PCT_OPTIONS}
@@ -201,7 +190,7 @@ export default function Section2({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="income_range"
-          label="Approximate household annual income (pre-tax)"
+          label="Annual Household Income (Pre-Tax)"
           value={getStr(data, "income_range")}
           onChange={setField}
           options={INCOME_RANGE_OPTIONS}
@@ -211,7 +200,7 @@ export default function Section2({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="income_stability"
-          label="How stable do you expect your income to be over the next 5 years?"
+          label="How stable will your income be over the next 5 years?"
           value={getStr(data, "income_stability")}
           onChange={setField}
           options={INCOME_STABILITY_OPTIONS}

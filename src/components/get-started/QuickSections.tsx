@@ -1,6 +1,6 @@
 "use client";
 
-import { IntakeData, getStr, TextField, SelectField, RadioGroup, QuestionBlock, labelClass, helpClass } from "./fields";
+import { IntakeData, getStr, TextField, SelectField, RadioGroup, QuestionBlock, GroupLabel } from "./fields";
 import {
   MARITAL_OPTIONS,
   INCOME_RANGE_OPTIONS,
@@ -9,7 +9,7 @@ import {
   EMERGENCY_FUND_OPTIONS,
   SAVINGS_RATE_OPTIONS,
   TIME_HORIZON_OPTIONS,
-} from "./options";
+} from "@/data/get-started-options";
 
 interface SectionProps {
   data: IntakeData;
@@ -18,16 +18,14 @@ interface SectionProps {
 }
 
 /**
- * Quick Risk Check, step 1: the basics. Same field names as Section 1 of the
- * full profile, so a visitor who switches paths keeps what they typed.
+ * Quick Risk Check, step 1: the basics. Same field names and wording as
+ * Section 1 of the full profile, so a visitor who switches keeps what they typed.
  */
-export function QuickBasics({ data, setField, errors }: SectionProps) {
+export function QuickBasics({ data, setField }: SectionProps) {
   return (
     <div>
       <QuestionBlock>
-        <label className={labelClass}>
-          Your name<span className="text-forest ml-0.5">*</span>
-        </label>
+        <GroupLabel required>Your Name</GroupLabel>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <TextField
             name="first_name"
@@ -35,15 +33,13 @@ export function QuickBasics({ data, setField, errors }: SectionProps) {
             onChange={setField}
             placeholder="First"
             autoComplete="given-name"
-            error={errors.first_name}
           />
           <TextField
             name="middle_name"
             value={getStr(data, "middle_name")}
             onChange={setField}
-            placeholder="Middle"
+            placeholder="Middle (Optional)"
             autoComplete="additional-name"
-            error={errors.middle_name}
           />
           <TextField
             name="last_name"
@@ -51,16 +47,14 @@ export function QuickBasics({ data, setField, errors }: SectionProps) {
             onChange={setField}
             placeholder="Last"
             autoComplete="family-name"
-            error={errors.last_name}
           />
         </div>
-        <p className={helpClass + " mt-2"}>Middle name is optional.</p>
       </QuestionBlock>
 
       <QuestionBlock>
         <TextField
           name="dob"
-          label="Date of birth"
+          label="Date of Birth"
           type="date"
           value={getStr(data, "dob")}
           onChange={setField}
@@ -71,17 +65,16 @@ export function QuickBasics({ data, setField, errors }: SectionProps) {
       <QuestionBlock>
         <TextField
           name="email"
-          label="Email"
+          label="E-Mail"
           type="email"
           value={getStr(data, "email")}
           onChange={setField}
           autoComplete="email"
-          error={errors.email}
         />
       </QuestionBlock>
 
       <QuestionBlock>
-        <label className={labelClass}>Phone</label>
+        <GroupLabel>Phone</GroupLabel>
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_2fr] gap-3">
           <SelectField
             name="phone_type"
@@ -108,7 +101,7 @@ export function QuickBasics({ data, setField, errors }: SectionProps) {
         <div className="max-w-[20rem]">
           <TextField
             name="address_state"
-            label="State of residence"
+            label="State of Residence"
             value={getStr(data, "address_state")}
             onChange={setField}
             autoComplete="address-level1"
@@ -119,7 +112,7 @@ export function QuickBasics({ data, setField, errors }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="marital_status"
-          label="Marital / partnership status"
+          label="Marital Status"
           value={getStr(data, "marital_status")}
           onChange={setField}
           options={MARITAL_OPTIONS}
@@ -139,7 +132,7 @@ export function QuickFinances({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="time_horizon"
-          label="When will you need to start drawing on the bulk of these investments?"
+          label="When will you start drawing on most of these investments?"
           value={getStr(data, "time_horizon")}
           onChange={setField}
           options={TIME_HORIZON_OPTIONS}
@@ -149,8 +142,8 @@ export function QuickFinances({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="investable_assets"
-          label="Approximate investable assets"
-          help="Investments, retirement accounts, cash above an emergency fund — exclude home equity."
+          label="Approximate Investable Assets"
+          help="Investments, retirement accounts and cash beyond an emergency fund. Exclude home equity."
           value={getStr(data, "investable_assets")}
           onChange={setField}
           options={INVESTABLE_ASSETS_OPTIONS}
@@ -160,7 +153,7 @@ export function QuickFinances({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="income_range"
-          label="Approximate household annual income (pre-tax)"
+          label="Annual Household Income (Pre-Tax)"
           value={getStr(data, "income_range")}
           onChange={setField}
           options={INCOME_RANGE_OPTIONS}
@@ -170,7 +163,7 @@ export function QuickFinances({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="income_stability"
-          label="How stable do you expect your income to be over the next 5 years?"
+          label="How stable will your income be over the next 5 years?"
           value={getStr(data, "income_stability")}
           onChange={setField}
           options={INCOME_STABILITY_OPTIONS}
@@ -180,7 +173,7 @@ export function QuickFinances({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="emergency_fund"
-          label="Do you have cash on hand to cover 3–6 months of expenses?"
+          label="Do you have cash to cover 3–6 months of expenses?"
           value={getStr(data, "emergency_fund")}
           onChange={setField}
           options={EMERGENCY_FUND_OPTIONS}
@@ -191,7 +184,7 @@ export function QuickFinances({ data, setField }: SectionProps) {
         <RadioGroup
           name="savings_rate_pretax"
           label="What % of your pre-tax household income do you save for retirement annually?"
-          help="e.g., 401-K or comparable pre-tax retirement plan"
+          help="A 401(k) or similar pre-tax plan."
           value={getStr(data, "savings_rate_pretax")}
           onChange={setField}
           options={SAVINGS_RATE_OPTIONS}
@@ -202,7 +195,7 @@ export function QuickFinances({ data, setField }: SectionProps) {
         <RadioGroup
           name="savings_rate_posttax"
           label="What % of your after-tax household income do you save annually?"
-          help="e.g., savings, brokerage, Roth IRA, or 529"
+          help="Savings, brokerage, a Roth IRA or a 529."
           value={getStr(data, "savings_rate_posttax")}
           onChange={setField}
           options={SAVINGS_RATE_OPTIONS}

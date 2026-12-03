@@ -17,35 +17,33 @@ export default function ConsentStep({
   return (
     <div>
       <h1 className="text-[28px] sm:text-[32px] font-serif tracking-[-0.5px] text-near-black leading-tight">
-        Before we start
+        Before We Start
       </h1>
-      <p className="mt-4 text-sm text-stone leading-relaxed max-w-[60ch]">
-        This questionnaire asks about your family, career, finances, goals, and how you think about risk, so we can
-        get to know you before your first meeting.
+      <p className="mt-4 text-sm text-stone leading-relaxed">
+        A few questions about you, your finances and how you think about risk, so we know you before we meet.
       </p>
 
-      <div className="mt-6 space-y-4 text-sm text-near-black leading-relaxed max-w-[60ch]">
+      <div className="mt-6 space-y-4 text-sm text-near-black leading-relaxed">
         <div>
-          <p className="font-medium">What we collect</p>
+          <p className="font-medium">What We Collect</p>
           <p className="mt-1 text-stone">
-            Contact details, household and family information, career and income, an approximate picture of your
-            assets and liabilities, your goals, and your attitudes toward risk and working with an advisor. We never
-            ask for Social Security numbers, government ID numbers, account numbers, or account login credentials on
-            this site — that information is collected securely later, during account opening.
+            Contact and household details, career and income, a rough picture of your assets, your goals and your
+            views on risk. We never ask for Social Security, ID or account numbers, or logins, on this site. Those are
+            collected securely at account opening.
           </p>
         </div>
         <div>
-          <p className="font-medium">How it&apos;s used</p>
+          <p className="font-medium">How It&apos;s Used</p>
           <p className="mt-1 text-stone">
-            Solely to prepare for your first meeting and, if you choose to move forward, to help build a financial
-            plan and portfolio suited to your situation. It is not sold or shared for marketing purposes.
+            Only to prepare for our first meeting and, if you move forward, to build your plan and portfolio. It is
+            never sold or shared for marketing.
           </p>
         </div>
         <div>
-          <p className="font-medium">Your progress</p>
+          <p className="font-medium">Your Progress</p>
           <p className="mt-1 text-stone">
-            Nothing is saved until you agree below. After that, your answers are saved automatically as you go, and
-            you can pick up later from an emailed link.
+            Nothing is saved until you agree below. After that, answers save as you go, and you can pick up later
+            from an e-mailed link.
           </p>
         </div>
       </div>
@@ -83,7 +81,7 @@ export default function ConsentStep({
         onClick={onAgree}
         className="mt-6 inline-flex items-center justify-center min-h-11 rounded-sm bg-forest px-6 text-sm font-medium text-white transition-colors hover:bg-deep-forest disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
       >
-        {submitting ? "Starting…" : "I agree, continue"}
+        {submitting ? "Starting…" : "I Agree, Continue"}
       </button>
     </div>
   );

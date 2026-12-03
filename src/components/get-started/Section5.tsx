@@ -14,27 +14,27 @@ import {
 } from "./fields";
 
 const EXPERIENCE_OPTIONS = [
-  { value: "beginner", label: "Beginner — limited experience beyond a 401(k)" },
-  { value: "some", label: "Some experience — I've made my own investment decisions" },
-  { value: "experienced", label: "Experienced — actively managed a portfolio across asset classes for years" },
-  { value: "sophisticated", label: "Sophisticated — I've worked with private investments, options, or alternatives" },
+  { value: "beginner", label: "Beginner — little beyond a 401(k)" },
+  { value: "some", label: "Some — I've made my own investment decisions" },
+  { value: "experienced", label: "Experienced — I've run a multi-asset portfolio for years" },
+  { value: "sophisticated", label: "Sophisticated — private investments, options or alternatives" },
 ];
 
 const INSTRUMENTS_OPTIONS = [
-  { value: "index", label: "Index funds / ETFs" },
+  { value: "index", label: "Index funds or ETFs" },
   { value: "stocks", label: "Individual stocks" },
   { value: "bonds", label: "Bonds or bond funds" },
-  { value: "mutual", label: "Mutual funds (actively managed)" },
-  { value: "real_estate", label: "Real estate / REITs" },
+  { value: "mutual", label: "Actively managed mutual funds" },
+  { value: "cef", label: "Closed-end funds" },
+  { value: "real_estate", label: "Real estate or REITs" },
   { value: "options", label: "Options or other derivatives" },
-  { value: "pe_vc_hf", label: "Private equity / venture capital / hedge funds" },
+  { value: "pe_vc_hf", label: "Private equity, venture capital or hedge funds" },
   { value: "crypto", label: "Cryptocurrency" },
-  { value: "cef", label: "Closed-end funds (CEFs)" },
-  { value: "none", label: "None of the above" },
+  { value: "none", label: "None of these" },
 ];
 
 const CHECKING_FREQUENCY_OPTIONS = [
-  { value: "multi_daily", label: "Multiple times a day" },
+  { value: "multi_daily", label: "Several times a day" },
   { value: "daily", label: "Daily" },
   { value: "weekly", label: "Weekly" },
   { value: "monthly", label: "Monthly" },
@@ -43,26 +43,26 @@ const CHECKING_FREQUENCY_OPTIONS = [
 ];
 
 const INVOLVEMENT_OPTIONS = [
-  { value: "hands_off", label: "Hands-off — I want a trusted advisor to handle it" },
-  { value: "informed", label: "Informed but delegated — I want to understand decisions but not make them" },
-  { value: "collaborative", label: "Collaborative — I want to be part of major decisions" },
-  { value: "hands_on", label: "Hands-on — I want to drive decisions with advisor input" },
+  { value: "hands_off", label: "Hands-off — a trusted advisor handles it" },
+  { value: "informed", label: "Informed — I want to understand decisions, not make them" },
+  { value: "collaborative", label: "Collaborative — I want a say in major decisions" },
+  { value: "hands_on", label: "Hands-on — I drive decisions, with advisor input" },
 ];
 
 const PRIOR_ADVISOR_OPTIONS = [
-  { value: "self", label: "Self-managed" },
-  { value: "another_advisor", label: "Another advisor or advisory firm" },
-  { value: "robo", label: "Robo-advisor or automated platform" },
+  { value: "self", label: "I do" },
+  { value: "another_advisor", label: "Another advisor or firm" },
+  { value: "robo", label: "A robo-advisor or automated platform" },
   { value: "family", label: "A family member or friend" },
   { value: "other", label: "Other" },
 ];
 
 const PRIOR_DISSATISFACTION_OPTIONS = [
-  { value: "fees", label: "Fees / expenses" },
-  { value: "unresponsive", label: "Unresponsive, poor communication, or inaction" },
-  { value: "underperformance", label: "Poor performance vs. market" },
-  { value: "poor_planning", label: "Poor / inadequate financial planning" },
-  { value: "distrust", label: "Distrust, poor fit, or personality mismatch" },
+  { value: "fees", label: "Fees or expenses" },
+  { value: "unresponsive", label: "Poor communication or responsiveness" },
+  { value: "underperformance", label: "Performance versus the market" },
+  { value: "poor_planning", label: "Inadequate financial planning" },
+  { value: "distrust", label: "Distrust or a poor fit" },
   { value: "na", label: "N/A — no previous advisor" },
   { value: "other", label: "Other" },
 ];
@@ -92,16 +92,16 @@ export default function Section5({ data, setField }: SectionProps) {
       <QuestionBlock>
         <ScaleField
           name="self_confidence"
-          label="Honestly, how confident are you in managing your investments yourself?"
+          label="How confident are you managing your own investments?"
           value={selfConfidence}
           onChange={setField}
-          minLabel="Not confident"
-          maxLabel="Very confident"
+          minLabel="Not Confident"
+          maxLabel="Very Confident"
         />
         <Conditional show={selfConfidence === "4" || selfConfidence === "5"}>
           <TextAreaField
             name="advisor_expectations"
-            label="What are you looking for from an investment advisor?"
+            label="What would you want from an advisor?"
             value={getStr(data, "advisor_expectations")}
             onChange={setField}
           />
@@ -111,7 +111,7 @@ export default function Section5({ data, setField }: SectionProps) {
       <QuestionBlock>
         <CheckboxGroup
           name="instruments"
-          label="Which of these have you owned or used?"
+          label="Which of these have you owned?"
           help="Select all that apply."
           value={getArr(data, "instruments")}
           onChange={setField}
@@ -122,7 +122,7 @@ export default function Section5({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="checking_frequency"
-          label="How often do you check the value of your investment accounts?"
+          label="How often do you check your accounts?"
           value={getStr(data, "checking_frequency")}
           onChange={setField}
           options={CHECKING_FREQUENCY_OPTIONS}
@@ -132,7 +132,7 @@ export default function Section5({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="involvement"
-          label="How involved do you want to be in day-to-day investment decisions?"
+          label="How involved do you want to be in investment decisions?"
           value={getStr(data, "involvement")}
           onChange={setField}
           options={INVOLVEMENT_OPTIONS}
@@ -142,7 +142,7 @@ export default function Section5({ data, setField }: SectionProps) {
       <QuestionBlock>
         <CheckboxGroup
           name="prior_advisor"
-          label="Who was managing these assets before you decided to look at Reciprocal Wealth?"
+          label="Who manages your investments today?"
           help="Select all that apply."
           value={priorAdvisor}
           onChange={setField}
@@ -151,7 +151,7 @@ export default function Section5({ data, setField }: SectionProps) {
         <Conditional show={priorAdvisor.includes("another_advisor")}>
           <TextField
             name="prior_advisor_name"
-            label="What is the name of the advisor's business?"
+            label="Name of Their Firm"
             value={getStr(data, "prior_advisor_name")}
             onChange={setField}
           />
@@ -159,7 +159,7 @@ export default function Section5({ data, setField }: SectionProps) {
         <Conditional show={priorAdvisor.includes("other")}>
           <TextField
             name="prior_advisor_other"
-            label="Please specify"
+            label="Please Specify"
             value={getStr(data, "prior_advisor_other")}
             onChange={setField}
           />
@@ -169,7 +169,7 @@ export default function Section5({ data, setField }: SectionProps) {
       <QuestionBlock>
         <CheckboxGroup
           name="prior_dissatisfaction"
-          label="Which of these, if any, contributed to dissatisfaction with your previous arrangement?"
+          label="What, if anything, has disappointed you about that arrangement?"
           help="Select all that apply."
           value={getArr(data, "prior_dissatisfaction")}
           onChange={setField}
