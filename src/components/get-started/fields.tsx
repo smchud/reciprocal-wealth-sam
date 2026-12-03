@@ -20,12 +20,37 @@ export function RequirementMark({ required }: { required: boolean }) {
   );
 }
 
+/**
+ * Label text with its "*" or "(Optional)" glued to the last word, so the tag
+ * never drops onto a line by itself.
+ */
+export function LabelText({ children, required }: { children: React.ReactNode; required: boolean }) {
+  if (typeof children === "string") {
+    const text = children.trimEnd();
+    const i = text.lastIndexOf(" ");
+    return (
+      <>
+        {i >= 0 ? text.slice(0, i + 1) : ""}
+        <span className="whitespace-nowrap">
+          {i >= 0 ? text.slice(i + 1) : text}
+          <RequirementMark required={required} />
+        </span>
+      </>
+    );
+  }
+  return (
+    <>
+      {children}
+      <RequirementMark required={required} />
+    </>
+  );
+}
+
 /** Label for a group of inputs (a name, a phone, an address). */
 export function GroupLabel({ children, required = false }: { children: React.ReactNode; required?: boolean }) {
   return (
     <label className={labelClass}>
-      {children}
-      <RequirementMark required={required} />
+      <LabelText required={required}>{children}</LabelText>
     </label>
   );
 }
@@ -80,8 +105,7 @@ export function FieldWrap({
     <div data-field={name}>
       {label && (
         <label className={labelClass} htmlFor={htmlFor}>
-          {label}
-          <RequirementMark required={isRequired} />
+          <LabelText required={isRequired}>{label}</LabelText>
         </label>
       )}
       {help && <p className={helpClass}>{help}</p>}

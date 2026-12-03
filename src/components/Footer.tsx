@@ -1,10 +1,13 @@
 import Link from "next/link";
 import Logo from "@/components/shared/Logo";
+import PencilRule from "@/components/shared/PencilRule";
+import StippleEdge from "@/components/shared/StippleEdge";
 import { siteConfig, footerLinks } from "@/data/siteConfig";
 
 export default function Footer() {
   return (
-    <footer className="bg-deep-forest text-white">
+    <footer className="relative bg-deep-forest text-white">
+      <StippleEdge side="above" />
       <div className="mx-auto max-w-[1200px] px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
@@ -67,7 +70,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-white/10">
+        <div className="mt-16">
+          <PencilRule className="mb-6 text-white/25" />
           <p className="text-xs font-medium text-white/60">
             Reciprocal Wealth, LLC · Registered Investment Adviser
           </p>

@@ -30,7 +30,7 @@ export default function FAQAccordion({
               onClick={() => setOpenIndex(isOpen ? null : i)}
               className={`flex w-full items-center justify-between py-5 text-left cursor-pointer ${textColor}`}
             >
-              <span className="text-base font-medium pr-8">{faq.question}</span>
+              <span className="text-base font-medium pr-8 [text-wrap:balance]">{faq.question}</span>
               <span
                 className={`text-lg transition-transform duration-200 flex-shrink-0 ${
                   isOpen ? "rotate-45" : ""

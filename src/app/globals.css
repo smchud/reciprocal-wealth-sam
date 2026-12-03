@@ -14,9 +14,13 @@
   /* Paper palette (the Nov. 2026 deck and brochure variant): white is not a
      page colour. Paper is the ground, Card the lighter raised surface,
      Hairline the rules, Gold the R/W mark, Ivory the wordmark on green. */
-  --color-paper: #F2EDE2;
-  --color-card: #F8F5EE;
-  --color-hairline: #E1DBCE;
+  /* Dec. 2026: paper moved from #F2EDE2 (read pink next to the greens) to a
+     true tan, hue 44. Card and Hairline follow the same hue. */
+  --color-paper: #ECE3CB;
+  --color-card: #F7F2E5;
+  --color-hairline: #DCD1B4;
+  /* Pencil: the hand-ruled line grey from the brand video's line strip. */
+  --color-pencil: #928E86;
   --color-gold: #CAA756;
   --color-ivory: #F7F6F3;
 
@@ -34,11 +38,88 @@ html {
 }
 
 body {
-  background: #F2EDE2;
+  background: var(--color-paper);
   color: #1A1A18;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* The brand video's paper recipe: one still grain plate over the whole frame
+   that never moves while the content scrolls beneath it. The tile is the
+   Nov. 24 "Paper Surface Grain" plate, high-passed so it stays flat (no
+   mottling), at ~3% average opacity. It never takes clicks. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("/textures/paper-grain.png");
+  background-size: 256px 256px;
+}
+@media print {
+  body::after {
+    display: none;
+  }
+}
+
+/* No spill. In the base layer so `whitespace-nowrap` and other utilities
+   still win. Headings and copy balance their lines, so a block of up to ~6
+   lines never ends on a stub. Longer paragraphs (where browsers stop
+   balancing) are covered by <SpillGuard />, which glues the last two words. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  p,
+  li,
+  dd,
+  dt,
+  blockquote,
+  figcaption,
+  td,
+  th,
+  label,
+  legend,
+  summary {
+    text-wrap: balance;
+  }
+  /* A short inline link ("Terms of Use", "Contact Us") never splits
+     across two lines. */
+  :where(p, li, dd, td) a {
+    white-space: nowrap;
+  }
+}
+
+/* Hand-ruled pencil line (from the brand video's line strip), used as a mask
+   so it takes the current text colour: pencil grey on paper, a pale wash on
+   Deep Forest, Forest Green where a rule carries the accent. */
+@utility pencil-rule {
+  display: block;
+  height: 6px;
+  background-color: currentColor;
+  -webkit-mask-image: url("/textures/pencil-rule.png");
+  mask-image: url("/textures/pencil-rule.png");
+  -webkit-mask-size: 704px 100%;
+  mask-size: 704px 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+/* Stipple dissolve where Deep Forest meets paper: the solid green breaks into
+   dots, as the brand video's intro and outro do. Colour-agnostic mask. */
+@utility stipple-edge {
+  height: 56px;
+  background-color: var(--color-deep-forest);
+  -webkit-mask-image: url("/textures/stipple-edge.png");
+  mask-image: url("/textures/stipple-edge.png");
+  -webkit-mask-size: 1200px 56px;
+  mask-size: 1200px 56px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
 }
 
 @layer base {

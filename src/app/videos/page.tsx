@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import SectionLabel from "@/components/shared/SectionLabel";
 import FadeIn from "@/components/shared/FadeIn";
 import { videos } from "@/data/videos";
+import StippleEdge from "@/components/shared/StippleEdge";
 
 const description = "Short films on how Reciprocal Wealth works and why it is built the way it is.";
 
@@ -23,13 +24,14 @@ export default function VideosPage() {
 
   return (
     <div>
-      <section className="bg-deep-forest py-20 md:py-28">
+      <section className="relative bg-deep-forest py-20 md:py-28">
         <div className="mx-auto max-w-[1200px] px-6">
           <SectionLabel className="text-forest-50">Videos</SectionLabel>
           <h1 className="mt-4 font-serif text-[32px] md:text-[36px] tracking-[-0.5px] text-white leading-tight">
             The firm, in <span className="italic">motion.</span>
           </h1>
         </div>
+        <StippleEdge />
       </section>
 
       <section className="py-20 md:py-24">

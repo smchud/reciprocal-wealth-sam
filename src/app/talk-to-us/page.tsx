@@ -3,6 +3,8 @@ import FadeIn from "@/components/shared/FadeIn";
 import SectionLabel from "@/components/shared/SectionLabel";
 import ContactForm from "@/components/shared/ContactForm";
 import { siteConfig } from "@/data/siteConfig";
+import StippleEdge from "@/components/shared/StippleEdge";
+import PencilRule from "@/components/shared/PencilRule";
 
 const description =
   "Have a question or want to learn more? Send Reciprocal Wealth a message and we'll respond as soon as we can.";
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 export default function TalkToUsB() {
   return (
     <>
-      <section className="bg-deep-forest py-20 md:py-28">
+      <section className="relative bg-deep-forest py-20 md:py-28">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="max-w-[640px]">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-forest-50 mb-4">
@@ -32,6 +34,7 @@ export default function TalkToUsB() {
             </p>
           </div>
         </div>
+        <StippleEdge />
       </section>
 
       <section className="py-20 md:py-24">
@@ -40,7 +43,8 @@ export default function TalkToUsB() {
             <FadeIn>
               <ContactForm />
             </FadeIn>
-            <FadeIn delay={100} className="mt-10 pt-8 border-t border-near-black/8 flex flex-col sm:flex-row justify-center gap-8 text-center">
+            <PencilRule className="mt-10 text-pencil" />
+            <FadeIn delay={100} className="mt-8 flex flex-col sm:flex-row justify-center gap-8 text-center">
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-stone mb-1">
                   Email

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import StippleEdge from "@/components/shared/StippleEdge";
 
 const description =
   "How Reciprocal Wealth, LLC collects, uses, shares, and protects your personal information.";
@@ -48,7 +49,7 @@ const sharingRows = [
 export default function PrivacyPolicy() {
   return (
     <>
-      <section className="bg-deep-forest py-20 md:py-28">
+      <section className="relative bg-deep-forest py-20 md:py-28">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="max-w-[640px]">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-forest-50 mb-4">
@@ -60,6 +61,7 @@ export default function PrivacyPolicy() {
             <p className="mt-5 text-sm text-white/55">Effective: July 9, 2026</p>
           </div>
         </div>
+        <StippleEdge />
       </section>
 
       <section className="py-20 md:py-24">
@@ -153,8 +155,8 @@ export default function PrivacyPolicy() {
             </p>
           </div>
 
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+          <div className="mt-6">
+            <table className="hidden md:table w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-near-black/15 text-left">
                   <th className="py-3 pr-4 font-medium text-near-black">
@@ -181,6 +183,21 @@ export default function PrivacyPolicy() {
                 ))}
               </tbody>
             </table>
+            {/* Phones: one block per reason, same wording, nothing squeezed */}
+            <div className="md:hidden border-y border-near-black/15 divide-y divide-near-black/8 text-sm">
+              {sharingRows.map((row) => (
+                <div key={row.reason} className="py-4">
+                  <p className="font-medium text-near-black">{row.reason}</p>
+                  <p className="mt-1 text-stone">{row.description}</p>
+                  <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
+                    <dt className="text-stone/80">Do we share?</dt>
+                    <dd className="text-right text-near-black">{row.doWeShare}</dd>
+                    <dt className="text-stone/80">Can you limit?</dt>
+                    <dd className="text-right text-near-black">{row.canYouLimit}</dd>
+                  </dl>
+                </div>
+              ))}
+            </div>
           </div>
 
           <h3 className={subheading}>State-specific Regulations</h3>

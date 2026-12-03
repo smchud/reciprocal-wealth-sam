@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StippleEdge from "@/components/shared/StippleEdge";
 
 const description =
   "Legal disclosures and important information about Reciprocal Wealth, LLC.";
@@ -17,7 +18,7 @@ const firstHeading = "text-lg font-medium text-near-black tracking-[-0.2px]";
 export default function DisclosuresB() {
   return (
     <>
-      <section className="bg-deep-forest py-20 md:py-28">
+      <section className="relative bg-deep-forest py-20 md:py-28">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="max-w-[640px]">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-forest-50 mb-4">
@@ -28,6 +29,7 @@ export default function DisclosuresB() {
             </h1>
           </div>
         </div>
+        <StippleEdge />
       </section>
 
       <section className="py-20 md:py-24">
@@ -83,7 +85,7 @@ export default function DisclosuresB() {
                 href="/documents/reciprocal-wealth-form-adv-part-2a-2b.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-11 rounded-sm bg-forest px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-deep-forest"
+                className="whitespace-nowrap inline-flex items-center min-h-11 rounded-sm bg-forest px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-deep-forest"
               >
                 Download Form ADV Part 2A &amp; 2B (PDF)
               </a>

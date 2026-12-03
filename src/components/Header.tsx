@@ -50,7 +50,7 @@ export default function Header() {
       <div className="mx-auto max-w-[1200px] px-6 flex items-center justify-between gap-8 h-[72px]">
         <Logo variant="horizontal" theme="dark" href="/" />
 
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 flex-shrink-0">
+        <nav className="hidden xl:flex items-center gap-7 flex-shrink-0">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -81,7 +81,7 @@ export default function Header() {
         <button
           ref={toggleRef}
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex flex-col items-center justify-center gap-1.5 cursor-pointer w-11 h-11 -mr-2.5"
+          className="xl:hidden flex flex-col items-center justify-center gap-1.5 cursor-pointer w-11 h-11 -mr-2.5"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
@@ -108,7 +108,7 @@ export default function Header() {
         <div
           id="mobile-menu"
           ref={menuRef}
-          className="md:hidden border-t border-white/10 bg-deep-forest"
+          className="xl:hidden border-t border-white/10 bg-deep-forest"
         >
           <nav className="flex flex-col px-6 py-4 gap-1">
             {navLinks.map((link) => (

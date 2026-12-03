@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FadeIn from "@/components/shared/FadeIn";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import { faqs } from "@/data/faqs";
+import StippleEdge from "@/components/shared/StippleEdge";
 
 const description =
   "Answers to the questions we hear most often about working with Reciprocal Wealth.";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function FAQsB() {
   return (
     <>
-      <section className="bg-deep-forest py-20 md:py-28">
+      <section className="relative bg-deep-forest py-20 md:py-28">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="max-w-[640px]">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-forest-50 mb-4">
@@ -27,6 +28,7 @@ export default function FAQsB() {
             </h1>
           </div>
         </div>
+        <StippleEdge />
       </section>
 
       <section className="py-20 md:py-24">
