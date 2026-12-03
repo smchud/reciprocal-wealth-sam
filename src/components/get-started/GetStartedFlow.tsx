@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { SECTION_META, type StepId } from "@/data/get-started-meta";
+import {
+  INTAKE_PATHS,
+  QUICK_WHY,
+  SECTION_META,
+  type IntakePath,
+  type StepId,
+} from "@/data/get-started-meta";
 import ConsentStep from "./ConsentStep";
 import WelcomeStep from "./WelcomeStep";
 import CompletionStep from "./CompletionStep";
@@ -13,6 +19,8 @@ import Section4 from "./Section4";
 import Section5 from "./Section5";
 import Section6 from "./Section6";
 import Section7 from "./Section7";
+import { QuickBasics, QuickFinances } from "./QuickSections";
+import ProgressTracker from "./ProgressTracker";
 import { IntakeData, getStr } from "./fields";
 
 const SECTION_COMPONENTS: Record<string, React.ComponentType<{
@@ -27,9 +35,20 @@ const SECTION_COMPONENTS: Record<string, React.ComponentType<{
   "5": Section5,
   "6": Section6,
   "7": Section7,
+  q1: QuickBasics,
+  q2: QuickFinances,
+  // The quick path asks the full profile's risk section verbatim.
+  q3: Section6,
 };
 
-const CONTENT_STEPS: StepId[] = ["welcome", "1", "2", "3", "4", "5", "6", "7"];
+/** Drafts saved before the quick path existed have no intake_path: full. */
+function pathOf(data: IntakeData): IntakePath {
+  return getStr(data, "intake_path") === "quick" ? "quick" : "full";
+}
+
+function stepsFor(data: IntakeData): StepId[] {
+  return ["welcome", ...INTAKE_PATHS[pathOf(data)].steps.map((s) => s.id)];
+}
 const AUTOSAVE_DEBOUNCE_MS = 600;
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
@@ -50,7 +69,10 @@ export default function GetStartedFlow() {
   const [showSaveModal, setShowSaveModal] = useState(false);
 
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const currentStep = CONTENT_STEPS[stepIndex];
+  const path = pathOf(data);
+  const contentSteps = stepsFor(data);
+  const currentStep = contentSteps[stepIndex];
+  const lastStep = contentSteps[contentSteps.length - 1];
 
   // Load existing draft (session cookie) on mount.
   useEffect(() => {
@@ -69,7 +91,7 @@ export default function GetStartedFlow() {
             setPhase("complete");
             return;
           }
-          const idx = CONTENT_STEPS.indexOf(body.draft.currentStep as StepId);
+          const idx = stepsFor(body.draft.data || {}).indexOf(body.draft.currentStep as StepId);
           setStepIndex(idx >= 0 ? idx : 0);
           setPhase("flow");
           if (searchParams.get("resumed") === "1") {
@@ -182,17 +204,34 @@ export default function GetStartedFlow() {
   }
 
   async function goNext() {
-    if (currentStep === "1" && !validateSection1()) return;
+    if ((currentStep === "1" || currentStep === "q1") && !validateSection1()) return;
     setBanner(undefined);
 
     if (saveTimer.current) clearTimeout(saveTimer.current);
     await saveNow(currentStep, data);
 
-    if (currentStep === "7") {
+    if (currentStep === lastStep) {
       await handleSubmit();
       return;
     }
-    setStepIndex((i) => Math.min(i + 1, CONTENT_STEPS.length - 1));
+    setStepIndex((i) => Math.min(i + 1, contentSteps.length - 1));
+  }
+
+  // Choosing a path on the welcome step, or switching partway through. Both
+  // paths share field names, so every answer so far carries over; a switch
+  // lands on the new path's first section with those answers filled in.
+  async function choosePath(next: IntakePath) {
+    if (saveTimer.current) {
+      clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+    }
+    const nextData = { ...data, intake_path: next };
+    const firstStep = INTAKE_PATHS[next].steps[0].id;
+    setData(nextData);
+    setErrors({});
+    setBanner(undefined);
+    setStepIndex(1);
+    await saveNow(firstStep, nextData);
   }
 
   function goBack() {
@@ -254,34 +293,33 @@ export default function GetStartedFlow() {
     );
   }
 
+  const pathSteps = INTAKE_PATHS[path].steps;
+
   if (phase === "complete") {
     return (
-      <div className="mx-auto max-w-[640px] px-6 py-16 sm:py-24">
-        <CompletionStep data={data} />
+      <div>
+        <ProgressTracker pathLabel={INTAKE_PATHS[path].label} steps={pathSteps} currentIndex={pathSteps.length} submitted />
+        <div className="mx-auto max-w-[720px] px-6 py-16 sm:py-20">
+          <CompletionStep data={data} />
+        </div>
       </div>
     );
   }
 
   const isWelcome = currentStep === "welcome";
   const meta = SECTION_META[currentStep];
-  const progressPct = isWelcome ? 0 : (stepIndex / (CONTENT_STEPS.length - 1)) * 100;
+  const why = QUICK_WHY[currentStep];
+  const sectionNumber = stepIndex; // welcome is index 0
   const SectionComponent = SECTION_COMPONENTS[currentStep];
+  const otherPath: IntakePath = path === "quick" ? "full" : "quick";
 
   return (
-    <div className="pb-28">
-      <div className="sticky top-[72px] z-30 bg-white/95 backdrop-blur-sm border-b border-near-black/10">
-        <div className="mx-auto max-w-[720px] px-6 py-4">
-          <p className="text-right text-[11px] uppercase tracking-wide text-stone mb-1.5">
-            {isWelcome ? "Welcome" : `Section ${currentStep} of 7`}
-          </p>
-          <div className="h-[3px] rounded-full bg-warm-gray overflow-hidden">
-            <div
-              className="h-full bg-forest transition-[width] duration-300"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-        </div>
-      </div>
+    <div className={isWelcome ? "pb-16" : "pb-28"}>
+      <ProgressTracker
+        pathLabel={isWelcome ? null : INTAKE_PATHS[path].label}
+        steps={pathSteps}
+        currentIndex={stepIndex - 1}
+      />
 
       <div className="mx-auto max-w-[720px] px-6 py-10">
         {banner && (
@@ -291,21 +329,43 @@ export default function GetStartedFlow() {
         )}
 
         {isWelcome ? (
-          <WelcomeStep onBegin={goNext} />
+          <WelcomeStep onChoose={choosePath} />
         ) : (
           <>
             <div className="text-[11px] font-semibold uppercase tracking-wide text-forest mb-2">
-              Section {currentStep}
+              Section {sectionNumber}
             </div>
             <h2 className="text-[24px] sm:text-[28px] font-serif tracking-[-0.5px] text-near-black">
               {meta.title}
             </h2>
-            <p className="mt-2 text-sm text-stone max-w-[60ch] mb-8">{meta.subtitle}</p>
+            <p className={`mt-2 text-sm text-stone max-w-[60ch] ${why ? "mb-5" : "mb-8"}`}>{meta.subtitle}</p>
+            {why && (
+              <div className="mb-8 rounded-r-sm border-l-[3px] border-forest bg-forest-10 px-4 py-3 max-w-[60ch]">
+                <p className="text-xs font-semibold text-deep-forest">{why.heading}</p>
+                <p className="mt-1 text-xs text-near-black leading-relaxed">{why.body}</p>
+              </div>
+            )}
             {SectionComponent && <SectionComponent data={data} setField={setField} errors={errors} />}
+            {(path === "quick" || currentStep === "1") && (
+              <p className="mt-2 text-xs text-stone max-w-[60ch] leading-relaxed">
+                {path === "quick"
+                  ? "Have a more complex situation, or a few more minutes? "
+                  : "Short on time? "}
+                <button
+                  type="button"
+                  onClick={() => choosePath(otherPath)}
+                  className="text-forest underline hover:text-deep-forest cursor-pointer"
+                >
+                  Switch to the {INTAKE_PATHS[otherPath].label}
+                </button>
+                . Your answers so far carry over.
+              </p>
+            )}
           </>
         )}
       </div>
 
+      {!isWelcome && (
       <footer className="fixed bottom-0 left-0 right-0 bg-white border-t border-near-black/10 z-30">
         <div className="mx-auto max-w-[720px] px-6 py-3 flex items-center justify-between gap-4">
           <button
@@ -340,7 +400,7 @@ export default function GetStartedFlow() {
             disabled={submitting}
             className="min-h-11 px-6 text-sm font-medium text-white bg-forest rounded-sm hover:bg-deep-forest disabled:opacity-60 transition-colors cursor-pointer"
           >
-            {isWelcome ? "Begin" : currentStep === "7" ? (submitting ? "Submitting…" : "Submit") : "Continue"}
+            {currentStep === lastStep ? (submitting ? "Submitting…" : "Submit") : "Continue"}
           </button>
         </div>
         {submitError && (
@@ -349,6 +409,7 @@ export default function GetStartedFlow() {
           </p>
         )}
       </footer>
+      )}
 
       {showSaveModal && (
         <SaveAndResumeModal

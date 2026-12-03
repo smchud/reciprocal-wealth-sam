@@ -13,6 +13,7 @@ import {
   labelClass,
   subLabelClass,
 } from "./fields";
+import { INCOME_RANGE_OPTIONS, INCOME_STABILITY_OPTIONS } from "./options";
 
 const INDUSTRY_OPTIONS = [
   { value: "", label: "Select…" },
@@ -52,22 +53,6 @@ const INCOME_SOURCES_OPTIONS = [
   { value: "carry", label: "Carry / deferred comp" },
   { value: "retired", label: "Retired — drawing from portfolio / pension / Social Security" },
   { value: "other", label: "Other" },
-];
-
-const INCOME_RANGE_OPTIONS = [
-  { value: "lt_200", label: "Under $200,000" },
-  { value: "200_350", label: "$200,000 – $349,999" },
-  { value: "350_500", label: "$350,000 – $499,999" },
-  { value: "500_750", label: "$500,000 – $749,999" },
-  { value: "750_1M", label: "$750,000 – $1,000,000" },
-  { value: "gt_1M", label: "Over $1,000,000" },
-];
-
-const INCOME_STABILITY_OPTIONS = [
-  { value: "very_stable", label: "Very stable — predictable salary, secure employment" },
-  { value: "mostly_stable", label: "Mostly stable — base is reliable, bonus/equity varies" },
-  { value: "variable", label: "Variable — significantly tied to market or business performance" },
-  { value: "uncertain", label: "Uncertain — anticipating a major change" },
 ];
 
 const RETIRE_HORIZON_OPTIONS = [

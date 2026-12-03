@@ -11,6 +11,11 @@ export const siteConfig = {
   altruistPortalUrl: "https://app.altruist.com/login?client",
   bookingsUrl:
     "https://outlook.office.com/book/ReciprocalWealth1@reciprocalwealth.com/?ismsaljsauthenabled",
+  // Secure file-sharing link (the ClientUploads SharePoint folder), the same
+  // one in Jake's e-mail signature. The questionnaire's completion screen
+  // invites statement uploads here; files never pass through this site.
+  secureUploadUrl:
+    "https://reciprocalwealth.sharepoint.com/:f:/s/ClientUploads/IgBEN1rtjq4lS5VsAH1DakZdAcvivKMKoQR-K9kVyutgmNk",
   disclosure:
     "Reciprocal Wealth, LLC is a Registered Investment Adviser. This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any security or investment product. Past performance is not indicative of future results.",
   copyright: `© ${new Date().getFullYear()} Reciprocal Wealth, LLC. All rights reserved.`,

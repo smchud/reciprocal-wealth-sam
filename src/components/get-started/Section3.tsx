@@ -11,15 +11,7 @@ import {
   helpClass,
   inputClass,
 } from "./fields";
-
-const INVESTABLE_ASSETS_OPTIONS = [
-  { value: "lt_500k", label: "Under $500,000" },
-  { value: "500k_1M", label: "$500,000 – $1,000,000" },
-  { value: "1M_2.5M", label: "$1,000,000 – $2,500,000" },
-  { value: "2.5M_5M", label: "$2,500,000 – $5,000,000" },
-  { value: "5M_10M", label: "$5,000,000 – $10,000,000" },
-  { value: "gt_10M", label: "Over $10,000,000" },
-];
+import { INVESTABLE_ASSETS_OPTIONS, EMERGENCY_FUND_OPTIONS, SAVINGS_RATE_OPTIONS } from "./options";
 
 const ASSET_ROWS = [
   { key: "cash", label: "Checking / savings / money market" },
@@ -31,22 +23,6 @@ const ASSET_ROWS = [
   { key: "529", label: "529 plans" },
   { key: "equity", label: "Employer equity (RSUs, options, ESPP)" },
   { key: "other", label: "Other: privates, alternatives, crypto, etc." },
-];
-
-const EMERGENCY_FUND_OPTIONS = [
-  { value: "yes", label: "Yes" },
-  { value: "partial", label: "Partially" },
-  { value: "no", label: "No" },
-  { value: "unsure", label: "Not sure" },
-];
-
-const SAVINGS_RATE_OPTIONS = [
-  { value: "lt_5", label: "Less than 5%" },
-  { value: "5_10", label: "5–10%" },
-  { value: "10_20", label: "10–20%" },
-  { value: "20_30", label: "20–30%" },
-  { value: "gt_30", label: "More than 30%" },
-  { value: "retired", label: "Retired — drawing rather than saving" },
 ];
 
 const INHERITANCE_OPTIONS = [
