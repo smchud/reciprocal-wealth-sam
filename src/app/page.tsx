@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RWMark from "@/components/shared/RWMark";
 import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/components/shared/FadeIn";
@@ -73,7 +74,7 @@ export default function Home() {
               <div className="mt-10 inline-grid grid-cols-2 gap-4">
                 <Link
                   href="/why-reciprocal"
-                  className="flex items-center justify-center rounded-sm bg-white px-7 py-3 text-sm font-medium text-deep-forest transition-colors hover:bg-warm-gray"
+                  className="flex items-center justify-center rounded-sm bg-ivory px-7 py-3 text-sm font-medium text-deep-forest transition-colors hover:bg-paper"
                 >
                   {/* The sr-only half keeps the button reading "Learn More"
                       while giving crawlers and screen readers a link name
@@ -92,13 +93,14 @@ export default function Home() {
               </div>
             </div>
             <div className="hidden md:block flex-shrink-0">
-              <Image
-                src="/images/logo-vertical-dark-transparent.png"
-                alt="Reciprocal Wealth"
-                width={1418}
-                height={1898}
-                className="h-64 w-auto object-contain"
-              />
+              <div className="flex flex-col items-center">
+                <RWMark className="h-44 w-auto" />
+                <span className="mt-6 font-black uppercase tracking-[0.2em] text-[22px] leading-[1.15] text-ivory text-center">
+                  Reciprocal
+                  <br />
+                  Wealth
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -162,7 +164,7 @@ export default function Home() {
       </section>
 
       {/* Values */}
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="text-center mb-12">
             <SectionLabel>Our Values</SectionLabel>
@@ -172,7 +174,7 @@ export default function Home() {
               <FadeIn
                 key={value.title}
                 delay={i * 100}
-                className="bg-white border border-near-black/8 shadow-sm p-8 md:p-10"
+                className="bg-paper border border-near-black/8 shadow-sm p-8 md:p-10"
               >
                 <h2 className="text-lg font-medium text-near-black tracking-[-0.2px]">
                   {value.title}
@@ -228,7 +230,7 @@ export default function Home() {
       </section>
 
       {/* Who We Are */}
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="text-center max-w-[640px] mx-auto">
             <SectionLabel>Who We Are</SectionLabel>
@@ -239,9 +241,9 @@ export default function Home() {
           <div className="mt-12 space-y-8">
             {[...founders].reverse().map((founder, i) => (
               <FadeIn key={founder.name} delay={i * 150}>
-                <div className="bg-white p-6 md:p-10">
+                <div className="bg-paper p-6 md:p-10">
                   <div className="flex flex-col sm:flex-row sm:items-start gap-8">
-                    <div className="w-full sm:w-64 md:w-72 aspect-[540/615] relative flex-shrink-0 overflow-hidden bg-white border border-near-black/10">
+                    <div className="w-full sm:w-64 md:w-72 aspect-[540/615] relative flex-shrink-0 overflow-hidden bg-card border border-near-black/10">
                       <Image
                         src={founder.image}
                         alt={founder.name}
@@ -393,7 +395,7 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="max-w-[640px] mx-auto">
             <div className="text-center mb-10">

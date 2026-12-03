@@ -11,6 +11,15 @@
   --color-stone: #888780;
   --color-near-black: #1A1A18;
 
+  /* Paper palette (the Nov. 2026 deck and brochure variant): white is not a
+     page colour. Paper is the ground, Card the lighter raised surface,
+     Hairline the rules, Gold the R/W mark, Ivory the wordmark on green. */
+  --color-paper: #F2EDE2;
+  --color-card: #F8F5EE;
+  --color-hairline: #E1DBCE;
+  --color-gold: #CAA756;
+  --color-ivory: #F7F6F3;
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   /* v4c: serif for headings/subheadings. Georgia first (not redistributable
      as a webfont); Gelasio (self-hosted via next/font/local as
@@ -25,9 +34,22 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: #F2EDE2;
   color: #1A1A18;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  /* Deck headline pattern: the one italic word in a serif heading carries the
+     green. Forest Green on paper; the lighter Forest Green 50 on Deep Forest. */
+  :where(h1, h2, h3).font-serif .italic,
+  .font-serif :where(h1, h2, h3) .italic {
+    color: var(--color-forest);
+  }
+  .bg-deep-forest :where(h1, h2, h3).font-serif .italic,
+  .bg-deep-forest .font-serif :where(h1, h2, h3) .italic {
+    color: var(--color-forest-50);
+  }
 }

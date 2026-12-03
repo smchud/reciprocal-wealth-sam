@@ -28,7 +28,7 @@ export default function CompletionStep({ data }: { data: IntakeData }) {
       {hasRecap && <p className="mt-8 text-sm text-stone">A quick recap of what you told us.</p>}
 
       {hasRecap && (
-        <div className="mt-3 rounded-sm border border-near-black/10 bg-warm-gray/50 p-5 space-y-3 text-sm text-near-black">
+        <div className="mt-3 rounded-sm border border-near-black/10 bg-card p-5 space-y-3 text-sm text-near-black">
           {priorities.length > 0 && (
             <p>
               <span className="font-medium">Priorities, in Order:</span> {priorities.join(", ")}

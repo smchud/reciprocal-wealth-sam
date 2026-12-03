@@ -112,7 +112,7 @@ export default function FeeSchedule() {
                 {AUM_TIERS.map((tier, i) => (
                   <tr
                     key={tier.assets}
-                    className={`border-b border-near-black/8 ${i % 2 === 1 ? "bg-warm-gray/60" : ""}`}
+                    className={`border-b border-near-black/8 ${i % 2 === 1 ? "bg-card" : ""}`}
                   >
                     <td className={`${tdClass} text-near-black`}>{tier.assets}</td>
                     <td className={tdClass}>{tier.annual}</td>
@@ -126,7 +126,7 @@ export default function FeeSchedule() {
           <div className="mt-6 overflow-x-auto">
             <table className="w-full border-collapse text-sm border border-near-black/8">
               <thead>
-                <tr className="bg-warm-gray text-left">
+                <tr className="bg-card text-left">
                   <th className={thClass}>Fees Charged by Adviser</th>
                   <th className={thClass}>Fee Amount</th>
                   <th className={thClass}>Frequency Fee is Charged</th>
@@ -150,7 +150,7 @@ export default function FeeSchedule() {
           <div className="mt-5 overflow-x-auto">
             <table className="w-full border-collapse text-sm border border-near-black/8">
               <thead>
-                <tr className="bg-warm-gray text-left">
+                <tr className="bg-card text-left">
                   <th className={thClass}>Fees Charged by Third Parties</th>
                   <th className={thClass}>Fee Amount</th>
                   <th className={thClass}>Frequency Fee is Charged</th>
@@ -179,7 +179,7 @@ export default function FeeSchedule() {
           <div className="mt-5 overflow-x-auto">
             <table className="w-full border-collapse text-sm border border-near-black/8">
               <thead>
-                <tr className="bg-warm-gray text-left">
+                <tr className="bg-card text-left">
                   <th className={thClass}>Additional Fees/Costs</th>
                   <th className={thClass}>Yes/No</th>
                   <th className={thClass}>Paid To</th>

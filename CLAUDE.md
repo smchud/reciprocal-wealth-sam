@@ -29,6 +29,11 @@ disclosures, copyright lines, and anywhere the entity is named on the site.
 | Warm Gray     | `#F0EFED` | `bg-warm-gray`          | Alternating section backgrounds          |
 | Stone         | `#888780` | `text-stone`            | Secondary text, captions                 |
 | Near Black    | `#1A1A18` | `text-near-black`       | Body text, headlines                     |
+| Paper         | `#F2EDE2` | `bg-paper`              | Page ground (white is not a page colour) |
+| Card          | `#F8F5EE` | `bg-card`               | Raised surfaces, light bands, inputs     |
+| Hairline      | `#E1DBCE` | `bg-hairline`           | Rules, quiet fills                       |
+| Gold          | `#CAA756` | `text-gold` / RWMark    | The R/W mark only                        |
+| Ivory         | `#F7F6F3` | `text-ivory`            | Wordmark and light buttons on green      |
 
 Tints of Forest Green (`forest-75`, `forest-50`, `forest-25`, `forest-10`) are
 also defined in `src/app/globals.css` for use on dark backgrounds. All tokens
@@ -55,7 +60,7 @@ emphasized word/phrase per heading (e.g. "An independent, *fee-only*
 adviser.").
 
 Inter is self-hosted as a single variable woff2 (latin subset, weights
-300–700) at `src/fonts/Inter-Variable-latin.woff2`. Do not switch either
+300–900; 800 ExtraBold for eyebrows, 900 Black for the wordmark) at `src/fonts/Inter-Variable-latin.woff2`. Do not switch either
 typeface back to `next/font/google`, and do not introduce a third typeface.
 
 **Large display numerals (e.g. the "20%" stat) need `lining-nums`.** Georgia

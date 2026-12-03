@@ -8,7 +8,7 @@ import "./globals.css";
 
 const inter = localFont({
   src: "../fonts/Inter-Variable-latin.woff2",
-  weight: "300 700",
+  weight: "300 900",
   variable: "--font-sans",
   display: "swap",
 });

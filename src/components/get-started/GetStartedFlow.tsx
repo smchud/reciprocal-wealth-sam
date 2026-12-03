@@ -411,13 +411,13 @@ export default function GetStartedFlow() {
       </div>
 
       {!isWelcome && (
-      <footer className="fixed bottom-0 left-0 right-0 bg-white border-t border-near-black/10 z-30">
+      <footer className="fixed bottom-0 left-0 right-0 bg-paper border-t border-near-black/10 z-30">
         <div className="mx-auto max-w-[720px] px-6 py-3 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={goBack}
             disabled={stepIndex === 0}
-            className="min-h-11 px-4 text-sm font-medium text-near-black rounded-sm border border-near-black/15 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-warm-gray transition-colors cursor-pointer"
+            className="min-h-11 px-4 text-sm font-medium text-near-black rounded-sm border border-near-black/15 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-card transition-colors cursor-pointer"
           >
             Back
           </button>
@@ -495,7 +495,7 @@ function SaveAndResumeModal({ email: initialEmail, onClose }: { email: string; o
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-near-black/40 px-6">
-      <div className="w-full max-w-[420px] rounded-sm bg-white p-6 shadow-lg">
+      <div className="w-full max-w-[420px] rounded-sm bg-card p-6 shadow-lg">
         {status === "sent" ? (
           <>
             <h3 className="text-base font-medium text-near-black">Check Your Inbox</h3>

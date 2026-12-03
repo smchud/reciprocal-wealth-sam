@@ -68,7 +68,7 @@ export default function TalkToUsB() {
         </div>
       </section>
 
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[640px] px-6 text-center">
           <FadeIn>
             <SectionLabel>Schedule a Time</SectionLabel>

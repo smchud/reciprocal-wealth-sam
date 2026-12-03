@@ -74,7 +74,7 @@ export default function WhyReciprocalB() {
       <section id="white-paper" className="scroll-mt-24 pb-20 md:pb-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn>
-            <div className="mx-auto max-w-[640px] border border-near-black/8 bg-white shadow-sm p-8 md:p-10 text-center">
+            <div className="mx-auto max-w-[640px] border border-near-black/8 bg-card shadow-sm p-8 md:p-10 text-center">
               <h2 className="font-serif text-xl md:text-2xl tracking-[-0.3px] text-near-black">
                 Download our <span className="italic">white paper</span>
               </h2>
@@ -99,7 +99,7 @@ export default function WhyReciprocalB() {
             </h2>
           </FadeIn>
           <FadeIn delay={100}>
-            <div className="mx-auto max-w-[840px] border border-near-black/8 bg-white shadow-sm divide-y divide-near-black/8">
+            <div className="mx-auto max-w-[840px] border border-near-black/8 bg-card shadow-sm divide-y divide-near-black/8">
               {participationRightSnapshot.map((row) => (
                 <div
                   key={row.label}
@@ -119,7 +119,7 @@ export default function WhyReciprocalB() {
       </section>
 
       {/* Remaining differentiators */}
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="text-center mb-12">
             <h2 className="font-serif text-2xl md:text-[28px] tracking-[-0.4px] text-near-black">
@@ -131,7 +131,7 @@ export default function WhyReciprocalB() {
               <FadeIn
                 key={diff.title}
                 delay={i * 80}
-                className="bg-white border border-near-black/8 shadow-sm p-8 md:p-10"
+                className="bg-paper border border-near-black/8 shadow-sm p-8 md:p-10"
               >
                 <h3 className="text-lg font-medium text-near-black mb-3">
                   {diff.title}

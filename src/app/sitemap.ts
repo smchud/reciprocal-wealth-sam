@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
+import { videos } from "@/data/videos";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy-policy",
     "/terms-of-use",
     "/fee-schedule",
+    ...(videos.length > 0 ? ["/videos"] : []),
   ];
 
   return routes.map((route) => ({

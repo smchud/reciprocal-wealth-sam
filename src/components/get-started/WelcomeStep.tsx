@@ -33,7 +33,7 @@ export default function WelcomeStep({ onChoose }: { onChoose: (path: IntakePath)
           return (
             <div
               key={c.path}
-              className="flex flex-col rounded-sm border border-near-black/15 bg-white p-5 transition-colors hover:border-forest"
+              className="flex flex-col rounded-sm border border-near-black/15 bg-card p-5 transition-colors hover:border-forest"
             >
               <p className="text-[11px] font-semibold uppercase tracking-wide text-forest">
                 About {pathMinutes(c.path)} Minutes · {meta.steps.length} Sections
@@ -59,7 +59,7 @@ export default function WelcomeStep({ onChoose }: { onChoose: (path: IntakePath)
         })}
       </div>
 
-      <ul className="mt-8 rounded-r-sm border-l-[3px] border-forest bg-warm-gray/60 py-4 pl-9 pr-5 text-sm text-near-black leading-relaxed list-disc space-y-2">
+      <ul className="mt-8 rounded-r-sm border-l-[3px] border-forest bg-card py-4 pl-9 pr-5 text-sm text-near-black leading-relaxed list-disc space-y-2">
         <li>
           Questions marked <span className="text-forest">*</span> are required. Everything else is optional and
           labeled so.

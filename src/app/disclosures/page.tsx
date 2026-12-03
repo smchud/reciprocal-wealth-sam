@@ -57,7 +57,7 @@ export default function DisclosuresB() {
               PDF for your convenience.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="border border-near-black/10 bg-warm-gray p-5">
+              <div className="border border-near-black/10 bg-card p-5">
                 <h3 className="text-sm font-medium text-near-black">
                   Part 2A — Disclosure Brochure
                 </h3>
@@ -67,7 +67,7 @@ export default function DisclosuresB() {
                   everything you need to evaluate whether to work with us.
                 </p>
               </div>
-              <div className="border border-near-black/10 bg-warm-gray p-5">
+              <div className="border border-near-black/10 bg-card p-5">
                 <h3 className="text-sm font-medium text-near-black">
                   Part 2B — Brochure Supplement
                 </h3>

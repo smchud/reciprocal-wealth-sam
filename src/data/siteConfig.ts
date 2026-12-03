@@ -1,3 +1,5 @@
+import { videos } from "./videos";
+
 export const siteConfig = {
   name: "Reciprocal Wealth",
   tagline: "Invested Together",
@@ -21,19 +23,21 @@ export const siteConfig = {
   copyright: `© ${new Date().getFullYear()} Reciprocal Wealth, LLC. All rights reserved.`,
 };
 
-/** Top nav: Disclosures after FAQs, before Talk to Us */
+/** Top nav: Disclosures after FAQs, before Talk to Us. "Videos" joins after
+ * Who We Are once the library has its first film (src/data/videos.ts). */
 export const navLinks = [
   { label: "Our Offering", href: "" },
   { label: "Why Reciprocal", href: "/why-reciprocal" },
   { label: "Who We Are", href: "/who-we-are" },
+  ...(videos.length > 0 ? [{ label: "Videos", href: "/videos" }] : []),
   { label: "FAQs", href: "/faqs" },
   { label: "Disclosures", href: "/disclosures" },
   { label: "Talk to Us", href: "/talk-to-us" },
-] as const;
+];
 
 export const footerLinks = [
   ...navLinks,
   { label: "Become a Client", href: "/get-started" },
   { label: "Client Login", href: siteConfig.altruistPortalUrl },
   { label: "Fee Schedule", href: "/fee-schedule" },
-] as const;
+];

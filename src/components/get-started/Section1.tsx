@@ -285,7 +285,7 @@ export default function Section1({ data, setField }: SectionProps) {
         <Conditional show={hasChildren === "yes"}>
           <div className="space-y-3">
             {childIds.map((id) => (
-              <div key={id} className="rounded-sm border border-dashed border-near-black/20 p-4 bg-warm-gray/40">
+              <div key={id} className="rounded-sm border border-dashed border-near-black/20 p-4 bg-card">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className={subLabelClass}>Name</label>
@@ -327,7 +327,7 @@ export default function Section1({ data, setField }: SectionProps) {
             <button
               type="button"
               onClick={addChild}
-              className="min-h-11 rounded-sm border border-near-black/20 px-4 text-sm text-near-black hover:bg-warm-gray transition-colors"
+              className="min-h-11 rounded-sm border border-near-black/20 px-4 text-sm text-near-black hover:bg-card transition-colors"
             >
               + Add Child
             </button>

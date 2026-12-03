@@ -47,7 +47,7 @@ export default function ProgressTracker({
   return (
     <div
       data-testid="progress-tracker"
-      className="sticky top-[72px] z-30 bg-white/95 backdrop-blur-sm border-b border-near-black/10"
+      className="sticky top-[72px] z-30 bg-paper/95 backdrop-blur-sm border-b border-near-black/10"
     >
       <div className="mx-auto max-w-[720px] px-6 py-3">
         <div className="flex items-baseline justify-between gap-3 mb-2">
@@ -69,7 +69,7 @@ export default function ProgressTracker({
                 <li key={step.id} className="flex-1 min-w-0" aria-current={current ? "step" : undefined}>
                   <div
                     className={`h-[4px] rounded-full transition-colors duration-300 ${
-                      done ? "bg-forest" : current ? "bg-forest-50" : "bg-warm-gray"
+                      done ? "bg-forest" : current ? "bg-forest-50" : "bg-hairline"
                     }`}
                   />
                   <span
