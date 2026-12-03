@@ -121,6 +121,7 @@ export async function POST() {
       if (email) {
         const pushed = await pushToClientBook({
           submissionId: String(submission.id),
+          path: draft.data.intake_path === "quick" ? "quick" : "full",
           submittedAt: new Date(),
           contact: {
             firstName: str(draft.data.first_name),

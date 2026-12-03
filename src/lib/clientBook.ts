@@ -85,6 +85,8 @@ export interface ClientBookIntake {
     address?: { street: string; city: string; state: string; zip: string; country: string };
   };
   questionnaire: Record<string, string>;
+  /** "quick" (Quick Risk Check) or "full" (Full Financial Profile). */
+  path: "quick" | "full";
   scoring: FullScoring;
   pdf?: Buffer;
 }
@@ -107,6 +109,7 @@ export async function pushToClientBook(input: ClientBookIntake): Promise<boolean
     submissionId: input.submissionId,
     submittedAt: d.toISOString(),
     contact: input.contact,
+    path: input.path,
     questionnaire: input.questionnaire,
     scores: {
       finalRiskScore: input.scoring.finalRiskScore,
