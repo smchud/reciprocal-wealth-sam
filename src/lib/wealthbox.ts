@@ -135,6 +135,17 @@ function hasAddress(address: StreetAddressInput | undefined): address is StreetA
   );
 }
 
+/**
+ * True only for a complete street address. An existing contact's Home
+ * address is replaced only by a complete one: the Quick Risk Check asks for
+ * the state alone, and a partial address would blank out the street, city
+ * and ZIP already on file. New contacts still get whatever was given.
+ */
+function hasCompleteAddress(address: StreetAddressInput | undefined): address is StreetAddressInput {
+  if (!address) return false;
+  return [address.street, address.city, address.zip].every((v) => v.trim() !== "");
+}
+
 interface WealthboxExistingContact {
   id: number;
   tags?: string[];
@@ -269,7 +280,7 @@ export async function syncQuestionnaireContact(
           },
         ]
       : undefined;
-    const streetAddresses = hasAddress(input.address)
+    const streetAddresses = hasCompleteAddress(input.address)
       ? [
           {
             ...(existingIdByKind(match.street_addresses, "Home") !== undefined

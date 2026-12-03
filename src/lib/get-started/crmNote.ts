@@ -77,7 +77,9 @@ function formatField(data: IntakeData, name: string): string | null {
  */
 export function buildCrmNote(data: IntakeData, scoring: FullScoring, submittedAt: Date): string {
   const lines: string[] = [
-    `[${submittedAt.toISOString()}] Website questionnaire completed.`,
+    `[${submittedAt.toISOString()}] Website questionnaire completed (${
+      data.intake_path === "quick" ? "Quick Risk Check" : "Full Financial Profile"
+    }).`,
     "",
     "Risk Profile Summary",
     `Risk profile: ${scoring.riskProfile.label}`,

@@ -23,7 +23,7 @@ test.describe("/get-started consent and validation", () => {
 
   test("required-name validation blocks advancing past Section 1 and preserves entered data", async ({ page }) => {
     await acceptConsent(page);
-    await page.getByRole("button", { name: "Begin" }).first().click();
+    await page.getByRole("button", { name: "Start the Full Profile" }).click();
     await expect(page.getByText("Your Details")).toBeVisible();
 
     // First and last name are required; middle name is not, so it's left blank here.
@@ -37,7 +37,7 @@ test.describe("/get-started consent and validation", () => {
 
   test("middle name is optional - leaving it blank does not block advancing past Section 1", async ({ page }) => {
     await acceptConsent(page);
-    await page.getByRole("button", { name: "Begin" }).first().click();
+    await page.getByRole("button", { name: "Start the Full Profile" }).click();
     await page.getByPlaceholder("First").fill("Jamie");
     await page.getByPlaceholder("Last").fill("Prospect");
     await page.getByRole("button", { name: "Continue" }).click();
@@ -57,7 +57,7 @@ test.describe("/get-started consent and validation", () => {
 test.describe("/get-started save & resume (UI)", () => {
   test("requesting a resume link shows a confirmation", async ({ page }) => {
     await acceptConsent(page);
-    await page.getByRole("button", { name: "Begin" }).first().click();
+    await page.getByRole("button", { name: "Start the Full Profile" }).click();
     await fillRequiredName(page);
     await page.getByLabel("Email").fill("jamie@example.com");
 
@@ -141,7 +141,7 @@ test.describe("/get-started save & resume (server enforcement)", () => {
     page,
   }) => {
     await acceptConsent(page);
-    await page.getByRole("button", { name: "Begin" }).first().click();
+    await page.getByRole("button", { name: "Start the Full Profile" }).click();
     await fillRequiredName(page);
     await page.getByLabel("Email").fill("reclick@example.com");
 
@@ -179,7 +179,7 @@ test.describe("/get-started save & resume (server enforcement)", () => {
 test.describe("/get-started submission failure handling", () => {
   test("a failed submission shows a sensible message and never clears the visitor's answers", async ({ page }) => {
     await acceptConsent(page);
-    await page.getByRole("button", { name: "Begin" }).first().click();
+    await page.getByRole("button", { name: "Start the Full Profile" }).click();
     await fillRequiredName(page);
 
     // Skip through the remaining sections - only Section 1 enforces required fields.
@@ -216,7 +216,7 @@ test.describe("/get-started full completion (real local server)", () => {
     page,
   }) => {
     await acceptConsent(page);
-    await page.getByRole("button", { name: "Begin" }).first().click();
+    await page.getByRole("button", { name: "Start the Full Profile" }).click();
     await fillRequiredName(page);
     await page.getByRole("button", { name: "Continue" }).click(); // -> Section 2
     await page.getByRole("button", { name: "Continue" }).click(); // -> Section 3
@@ -284,6 +284,78 @@ test.describe("/get-started full completion (real local server)", () => {
     // And never in the submit API response body either.
     const submitBody = await submitResponse.json();
     expect(Object.keys(submitBody).sort()).toEqual(["firstName", "ok"]);
+  });
+});
+
+test.describe("/get-started quick path (real local server)", () => {
+  test("the Quick Risk Check asks only the basics and the scored questions, tracks progress, and ends with the statements invite", async ({
+    page,
+  }) => {
+    await acceptConsent(page);
+    await page.getByRole("button", { name: "Start the Quick Risk Check" }).click();
+
+    const tracker = page.getByTestId("progress-tracker");
+    await expect(tracker).toContainText("Quick Risk Check");
+    await expect(tracker).toContainText("Section 1 of 3");
+    await expect(tracker).toContainText("Statements (optional)");
+    await fillRequiredName(page);
+    await page.getByRole("button", { name: "Continue" }).click(); // -> Your Finances
+
+    await expect(tracker).toContainText("Section 2 of 3");
+    // The seven situation inputs the score uses, and nothing from the full profile's extras.
+    for (const name of [
+      "time_horizon",
+      "investable_assets",
+      "income_range",
+      "income_stability",
+      "emergency_fund",
+      "savings_rate_pretax",
+      "savings_rate_posttax",
+    ]) {
+      await expect(page.locator(`input[name="${name}"]`).first()).toBeVisible();
+    }
+    await expect(page.locator('input[name="retire_horizon"]')).toHaveCount(0);
+    await page.locator('input[name="investable_assets"][value="gt_10M"]').check();
+    await page.getByRole("button", { name: "Continue" }).click(); // -> Your Comfort With Risk
+
+    await expect(tracker).toContainText("Last section");
+    await expect(page.locator('input[name="risk_q32"]').first()).toBeVisible();
+    await expect(page.locator('input[name="risk_q38"]').first()).toBeVisible();
+
+    const submitRes = page.waitForResponse(
+      (res) => res.url().includes("/api/get-started/submit") && res.request().method() === "POST"
+    );
+    await page.getByRole("button", { name: "Submit" }).click();
+    const submitResponse = await submitRes;
+
+    await expect(page.getByText("Thank you, Jamie.")).toBeVisible();
+    await expect(tracker).toContainText("One optional step left");
+    const invite = page.getByTestId("statements-invite");
+    await expect(invite).toBeVisible();
+    await expect(invite.getByRole("link", { name: /Share statements securely/ })).toHaveAttribute(
+      "href",
+      /^https:\/\/reciprocalwealth\.sharepoint\.com\/:f:\/s\/ClientUploads\//
+    );
+
+    const html = await page.content();
+    expect(html).not.toMatch(/final_risk_score|risk_profile|psychographic_archetype/i);
+    expect(html).not.toContain("Conservative");
+    expect(html).not.toContain("High-AUM");
+    const submitBody = await submitResponse.json();
+    expect(Object.keys(submitBody).sort()).toEqual(["firstName", "ok"]);
+  });
+
+  test("switching from the quick path to the full profile keeps the answers already given", async ({ page }) => {
+    await acceptConsent(page);
+    await page.getByRole("button", { name: "Start the Quick Risk Check" }).click();
+    await fillRequiredName(page);
+    await page.getByRole("button", { name: "Switch to the Full Financial Profile" }).click();
+
+    const tracker = page.getByTestId("progress-tracker");
+    await expect(tracker).toContainText("Full Financial Profile");
+    await expect(tracker).toContainText("Section 1 of 7");
+    await expect(page.getByPlaceholder("First")).toHaveValue("Jamie");
+    await expect(page.getByPlaceholder("Last")).toHaveValue("Prospect");
   });
 });
 

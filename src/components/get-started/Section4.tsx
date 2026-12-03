@@ -13,6 +13,7 @@ import {
   Conditional,
   QuestionBlock,
 } from "./fields";
+import { TIME_HORIZON_OPTIONS } from "./options";
 
 const PRIORITIES_OPTIONS = [
   { value: "retire_comfortably", label: "Retire comfortably and on my own timeline" },
@@ -25,14 +26,6 @@ const PRIORITIES_OPTIONS = [
   { value: "inheritance_to_kids", label: "Leaving a meaningful inheritance to my children" },
   { value: "caregiving", label: "Caring for aging parents or other family" },
   { value: "other", label: "Other" },
-];
-
-const TIME_HORIZON_OPTIONS = [
-  { value: "lt_3", label: "Less than 3 years" },
-  { value: "3_5", label: "3–5 years" },
-  { value: "5_10", label: "5–10 years" },
-  { value: "10_20", label: "10–20 years" },
-  { value: "gt_20", label: "20+ years" },
 ];
 
 const CHARITABLE_GIVING_OPTIONS = [

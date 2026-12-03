@@ -47,6 +47,11 @@ const likert5: Record<string, string> = {
 };
 
 export const FIELD_META: Record<string, FieldMeta> = {
+  intake_path: {
+    label: "Questionnaire path",
+    options: { quick: "Quick Risk Check", full: "Full Financial Profile" },
+  },
+
   // Section 1
   first_name: { label: "First name" },
   middle_name: { label: "Middle name" },
