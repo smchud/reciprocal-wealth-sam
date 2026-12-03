@@ -3,7 +3,7 @@ import Logo from "@/components/shared/Logo";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center bg-warm-gray">
+    <div className="min-h-[70vh] flex items-center justify-center bg-card">
       <div className="mx-auto max-w-[480px] px-6 py-24 text-center">
         <Logo variant="vertical" theme="light" className="mx-auto mb-10" />
         <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-forest mb-4">

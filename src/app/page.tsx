@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import RWMark from "@/components/shared/RWMark";
 import Link from "next/link";
-import Image from "next/image";
 import FadeIn from "@/components/shared/FadeIn";
+import PencilRule from "@/components/shared/PencilRule";
+import StippleEdge from "@/components/shared/StippleEdge";
+import Fleuron from "@/components/shared/Fleuron";
+import FounderSpread from "@/components/shared/FounderSpread";
 import SectionLabel from "@/components/shared/SectionLabel";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import ContactForm from "@/components/shared/ContactForm";
@@ -11,7 +15,6 @@ import {
   eligibilityDisclosure,
   reciprocityByContract,
 } from "@/data/differentiators";
-import { founders } from "@/data/founders";
 import { faqs } from "@/data/faqs";
 import { siteConfig } from "@/data/siteConfig";
 
@@ -48,11 +51,11 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative bg-deep-forest py-16 md:py-32 lg:py-40 overflow-hidden">
+      <section className="relative bg-deep-forest py-16 md:py-32 lg:py-40">
         <div className="relative mx-auto max-w-[1200px] px-6">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-12">
             <div className="flex-1 max-w-[720px]">
-              <h1 className="font-serif text-[40px] md:text-[56px] leading-[1.1] tracking-[-1px] text-white">
+              <h1 className="font-serif text-[clamp(32px,9.5vw,40px)] md:text-[56px] leading-[1.1] tracking-[-1px] text-white">
                 Invested <span className="italic">Together.</span>
               </h1>
               <p className="mt-6 text-base md:text-lg text-white/75 leading-relaxed max-w-[560px]">
@@ -73,7 +76,7 @@ export default function Home() {
               <div className="mt-10 inline-grid grid-cols-2 gap-4">
                 <Link
                   href="/why-reciprocal"
-                  className="flex items-center justify-center rounded-sm bg-white px-7 py-3 text-sm font-medium text-deep-forest transition-colors hover:bg-warm-gray"
+                  className="flex items-center justify-center whitespace-nowrap rounded-sm bg-ivory px-5 sm:px-7 py-3 text-sm font-medium text-deep-forest transition-colors hover:bg-paper"
                 >
                   {/* The sr-only half keeps the button reading "Learn More"
                       while giving crawlers and screen readers a link name
@@ -85,23 +88,25 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/get-started"
-                  className="flex items-center justify-center rounded-sm border border-white/35 px-7 py-3 text-sm font-medium text-white transition-colors hover:border-white/55 hover:bg-white/5"
+                  className="flex items-center justify-center whitespace-nowrap rounded-sm border border-white/35 px-5 sm:px-7 py-3 text-sm font-medium text-white transition-colors hover:border-white/55 hover:bg-white/5"
                 >
                   Become a Client
                 </Link>
               </div>
             </div>
             <div className="hidden md:block flex-shrink-0">
-              <Image
-                src="/images/logo-vertical-dark-transparent.png"
-                alt="Reciprocal Wealth"
-                width={1418}
-                height={1898}
-                className="h-64 w-auto object-contain"
-              />
+              <div className="flex flex-col items-center">
+                <RWMark className="h-44 w-auto" />
+                <span className="mt-6 font-black uppercase tracking-[0.2em] text-[22px] leading-[1.15] text-ivory text-center">
+                  Reciprocal
+                  <br />
+                  Wealth
+                </span>
+              </div>
             </div>
           </div>
         </div>
+        <StippleEdge />
       </section>
 
       {/* What We Do */}
@@ -131,7 +136,8 @@ export default function Home() {
                   "We do not accept commissions. We do not sell product. We do not engage in any transactional business. We derive 100% of our revenue from a single, monthly fee on the assets that we manage for you.",
               },
             ].map((pillar, i) => (
-              <FadeIn key={pillar.title} delay={i * 100} className="border-t-2 border-forest pt-5 h-full flex flex-col">
+              <FadeIn key={pillar.title} delay={i * 100} className="h-full flex flex-col">
+                <PencilRule className="mb-5 text-forest" />
                 <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-forest">
                   {pillar.title}
                 </h3>
@@ -145,7 +151,7 @@ export default function Home() {
       </section>
 
       {/* Our Mission */}
-      <section className="bg-forest-10 py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="max-w-[900px] mx-auto text-center">
             <SectionLabel>Our Mission</SectionLabel>
@@ -162,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* Values */}
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="text-center mb-12">
             <SectionLabel>Our Values</SectionLabel>
@@ -172,7 +178,7 @@ export default function Home() {
               <FadeIn
                 key={value.title}
                 delay={i * 100}
-                className="bg-white border border-near-black/8 shadow-sm p-8 md:p-10"
+                className="bg-card border border-hairline shadow-sm p-8 md:p-10"
               >
                 <h2 className="text-lg font-medium text-near-black tracking-[-0.2px]">
                   {value.title}
@@ -187,7 +193,7 @@ export default function Home() {
       </section>
 
       {/* How We Invest */}
-      <section className="py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="max-w-[640px] mx-auto text-center">
             <SectionLabel>How We Invest</SectionLabel>
@@ -216,7 +222,8 @@ export default function Home() {
               </FadeIn>
             ))}
           </div>
-          <FadeIn className="mt-14 pt-10 border-t border-near-black/10 text-center">
+          <Fleuron className="mt-14" />
+          <FadeIn className="mt-10 text-center">
             <p className="text-lg md:text-xl text-near-black leading-relaxed max-w-[720px] mx-auto">
               Investing, though rarely easy,{" "}
               <strong className="font-semibold text-deep-forest">
@@ -228,7 +235,7 @@ export default function Home() {
       </section>
 
       {/* Who We Are */}
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="text-center max-w-[640px] mx-auto">
             <SectionLabel>Who We Are</SectionLabel>
@@ -236,63 +243,16 @@ export default function Home() {
               Built by <span className="italic">operators,</span> not salesmen.
             </h2>
           </FadeIn>
-          <div className="mt-12 space-y-8">
-            {[...founders].reverse().map((founder, i) => (
-              <FadeIn key={founder.name} delay={i * 150}>
-                <div className="bg-white p-6 md:p-10">
-                  <div className="flex flex-col sm:flex-row sm:items-start gap-8">
-                    <div className="w-full sm:w-64 md:w-72 aspect-[540/615] relative flex-shrink-0 overflow-hidden bg-white border border-near-black/10">
-                      <Image
-                        src={founder.image}
-                        alt={founder.name}
-                        fill
-                        sizes="(min-width: 768px) 288px, (min-width: 640px) 256px, 100vw"
-                        quality={95}
-                        className="object-cover object-center"
-                      />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-medium text-near-black">
-                        {founder.name}
-                      </h3>
-                      <p className="text-sm text-stone italic mt-0.5">
-                        &ldquo;{founder.nickname}&rdquo; &middot; {founder.title}
-                      </p>
-                      <p className="text-xs font-semibold uppercase tracking-[0.1em] text-forest mt-2">
-                        {founder.focus}
-                      </p>
-                      <p className="mt-4 text-sm text-stone leading-relaxed max-w-[65ch]">
-                        {founder.bio}
-                      </p>
-                      <ul className="mt-4 space-y-1">
-                        {founder.education.map((line) => (
-                          <li key={line} className="text-xs text-stone/80 leading-relaxed">
-                            {line}
-                          </li>
-                        ))}
-                      </ul>
-                      <a
-                        href={`mailto:${founder.email}`}
-                        className="flex items-center min-h-11 w-full mt-3 text-sm text-forest hover:text-deep-forest transition-colors break-words"
-                      >
-                        {founder.email}
-                      </a>
-                      {founder.bioFootnote && (
-                        <p className="mt-3 text-[10px] text-stone/70 leading-relaxed max-w-[65ch]">
-                          {founder.bioFootnote}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
+          <div className="mt-14 md:mt-16">
+            <FounderSpread headingLevel="h3" />
           </div>
         </div>
       </section>
 
       {/* How We Differ */}
-      <section className="bg-deep-forest py-20 md:py-24">
+      <section className="relative bg-deep-forest py-20 md:py-24">
+        <StippleEdge side="above" />
+        <StippleEdge />
         <div className="mx-auto max-w-[1200px] px-6">
           {/* Reciprocity for All — lead differentiator */}
           <FadeIn className="text-center md:text-left">
@@ -344,7 +304,8 @@ export default function Home() {
             </FadeIn>
           </div>
 
-          <div className="mt-14 pt-12 border-t border-white/10">
+          <div className="mt-14">
+            <PencilRule className="mb-12 text-white/25" />
             <FadeIn className="text-center mb-10">
               <h3 className="font-serif text-2xl md:text-[28px] tracking-[-0.4px] text-white">
                 More ways we&rsquo;re different
@@ -393,7 +354,7 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section className="bg-warm-gray py-20 md:py-24">
+      <section className="bg-card py-20 md:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <FadeIn className="max-w-[640px] mx-auto">
             <div className="text-center mb-10">
@@ -404,7 +365,8 @@ export default function Home() {
               </p>
             </div>
             <ContactForm />
-            <div className="mt-10 pt-8 border-t border-near-black/8 flex flex-col sm:flex-row justify-center gap-8 text-center">
+            <PencilRule className="mt-10 text-pencil" />
+            <div className="mt-8 flex flex-col sm:flex-row justify-center gap-8 text-center">
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-stone mb-1">
                   Email

@@ -3,12 +3,13 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SpillGuard from "@/components/shared/SpillGuard";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = localFont({
   src: "../fonts/Inter-Variable-latin.woff2",
-  weight: "300 700",
+  weight: "300 900",
   variable: "--font-sans",
   display: "swap",
 });
@@ -65,6 +66,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <SpillGuard />
         <Analytics />
       </body>
     </html>

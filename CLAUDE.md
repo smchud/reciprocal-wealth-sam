@@ -29,11 +29,33 @@ disclosures, copyright lines, and anywhere the entity is named on the site.
 | Warm Gray     | `#F0EFED` | `bg-warm-gray`          | Alternating section backgrounds          |
 | Stone         | `#888780` | `text-stone`            | Secondary text, captions                 |
 | Near Black    | `#1A1A18` | `text-near-black`       | Body text, headlines                     |
+| Paper         | `#ECE3CB` | `bg-paper`              | Page ground (true tan; white is not a page colour) |
+| Card          | `#F7F2E5` | `bg-card`               | Raised surfaces, light bands, inputs     |
+| Hairline      | `#DCD1B4` | `border-hairline`       | Quiet borders and fills                  |
+| Pencil        | `#928E86` | `text-pencil` + `PencilRule` | Hand-ruled pencil lines           |
+| Gold          | `#CAA756` | `text-gold` / RWMark    | The R/W mark only                        |
+| Ivory         | `#F7F6F3` | `text-ivory`            | Wordmark and light buttons on green      |
 
 Tints of Forest Green (`forest-75`, `forest-50`, `forest-25`, `forest-10`) are
 also defined in `src/app/globals.css` for use on dark backgrounds. All tokens
 live in the `@theme inline` block there — add new brand colors only in that
 one place.
+
+## Paper, pencil and stipple
+
+- **Paper grain:** `body::after` lays the brand video's still grain plate
+  (`public/textures/paper-grain.png`) over the whole page at ~3% opacity. It
+  is fixed (content scrolls under it, as in the video) and never takes clicks.
+- **Pencil rules:** decorative dividers use `<PencilRule />` (the video's
+  hand-ruled line strip as a mask). Colour it with a text class:
+  `text-pencil` on paper, `text-white/25` on Deep Forest, `text-forest` for an
+  accent. Keep crisp CSS borders for form fields and tables.
+- **Stipple edges:** a Deep Forest band that meets paper gets `<StippleEdge />`
+  (dots dissolving into the paper) inside a `relative` section.
+- **Founders:** `<FounderSpread />` is the deck's Who We Are spread. Portraits
+  are the flat-cut deck stipples in `public/images/founders/`; never crop them
+  into a circle or a fade. School seals sit behind `SHOW_SCHOOL_SEALS` in
+  `src/data/founders.ts`.
 
 ## Typography (v4c)
 
@@ -55,7 +77,7 @@ emphasized word/phrase per heading (e.g. "An independent, *fee-only*
 adviser.").
 
 Inter is self-hosted as a single variable woff2 (latin subset, weights
-300–700) at `src/fonts/Inter-Variable-latin.woff2`. Do not switch either
+300–900; 800 ExtraBold for eyebrows, 900 Black for the wordmark) at `src/fonts/Inter-Variable-latin.woff2`. Do not switch either
 typeface back to `next/font/google`, and do not introduce a third typeface.
 
 **Large display numerals (e.g. the "20%" stat) need `lining-nums`.** Georgia

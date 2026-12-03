@@ -103,7 +103,7 @@ export default function WhitePaperForm() {
             inputMode="email"
             autoComplete="email"
             placeholder="you@example.com"
-            className="w-full rounded-sm border bg-white border-near-black/10 text-near-black placeholder-stone focus:border-forest px-3 py-2.5 min-h-11 text-sm outline-none transition-colors"
+            className="w-full rounded-sm border bg-card border-near-black/10 text-near-black placeholder-stone focus:border-forest px-3 py-2.5 min-h-11 text-sm outline-none transition-colors"
           />
         </div>
         <button

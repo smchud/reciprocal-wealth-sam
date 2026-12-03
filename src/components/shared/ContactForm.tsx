@@ -24,7 +24,7 @@ export default function ContactForm({ theme = "light" }: ContactFormProps) {
   const isDark = theme === "dark";
   const inputClasses = isDark
     ? "bg-white/5 border-white/15 text-white placeholder-white/40 focus:border-forest-50"
-    : "bg-white border-near-black/10 text-near-black placeholder-stone focus:border-forest";
+    : "bg-card border-near-black/10 text-near-black placeholder-stone focus:border-forest";
 
   const labelClasses = isDark ? "text-white/70" : "text-near-black";
   const disclaimerClasses = isDark ? "text-white/45" : "text-stone";

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StippleEdge from "@/components/shared/StippleEdge";
 
 const description =
   "Terms governing use of the Reciprocal Wealth, LLC website — general information only, not personalized investment advice.";
@@ -17,7 +18,7 @@ const firstHeading = "text-lg font-medium text-near-black tracking-[-0.2px]";
 export default function TermsOfUse() {
   return (
     <>
-      <section className="bg-deep-forest py-20 md:py-28">
+      <section className="relative bg-deep-forest py-20 md:py-28">
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="max-w-[640px]">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-forest-50 mb-4">
@@ -29,6 +30,7 @@ export default function TermsOfUse() {
             <p className="mt-5 text-sm text-white/55">Effective: July 9, 2026</p>
           </div>
         </div>
+        <StippleEdge />
       </section>
 
       <section className="py-20 md:py-24">

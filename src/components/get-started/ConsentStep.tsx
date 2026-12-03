@@ -56,7 +56,7 @@ export default function ConsentStep({
         for the full detail on how we handle personal information.
       </p>
 
-      <label className="mt-6 flex items-start gap-3 rounded-sm border border-near-black/15 bg-warm-gray/50 p-4 cursor-pointer">
+      <label className="mt-6 flex items-start gap-3 rounded-sm border border-near-black/15 bg-card p-4 cursor-pointer">
         <input
           type="checkbox"
           checked={checked}

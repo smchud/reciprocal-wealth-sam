@@ -76,45 +76,37 @@ export default function Section3({ data, setField }: SectionProps) {
         <p className="text-xs text-stone leading-relaxed mb-3">
           If you&rsquo;d rather upload statements securely, you can leave blank and do that at the end.
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm min-w-[520px]">
-            <thead>
-              <tr className="border-b border-near-black/10">
-                <th className="text-left pb-2 text-[11px] uppercase tracking-wide text-stone font-semibold">
-                  Account Type
-                </th>
-                <th className="text-left pb-2 text-[11px] uppercase tracking-wide text-stone font-semibold">
-                  Approximate Value
-                </th>
-                <th className="text-left pb-2 text-[11px] uppercase tracking-wide text-stone font-semibold">
-                  Held Where
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {ASSET_ROWS.map((row) => (
-                <tr key={row.key} className="border-b border-near-black/5">
-                  <td className="py-2 pr-3 text-near-black whitespace-nowrap">{row.label}</td>
-                  <td className="py-2 pr-3">
-                    <input
-                      className={inputClass}
-                      placeholder="$"
-                      value={getStr(data, `assets_${row.key}_value`)}
-                      onChange={(e) => setField(`assets_${row.key}_value`, e.target.value)}
-                    />
-                  </td>
-                  <td className="py-2">
-                    <input
-                      className={inputClass}
-                      placeholder="e.g., Fidelity, Schwab"
-                      value={getStr(data, `assets_${row.key}_where`)}
-                      onChange={(e) => setField(`assets_${row.key}_where`, e.target.value)}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {/* A grid rather than a table: three columns from sm up; on phones the
+            account type sits on its own line above its two inputs, so nothing
+            scrolls sideways. */}
+        <div className="text-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-[15rem_1fr_1fr] gap-x-3 border-b border-near-black/10 pb-2 text-[11px] uppercase tracking-wide text-stone font-semibold">
+            <span className="hidden sm:block">Account Type</span>
+            <span>Approximate Value</span>
+            <span>Held Where</span>
+          </div>
+          {ASSET_ROWS.map((row) => (
+            <div
+              key={row.key}
+              className="grid grid-cols-2 sm:grid-cols-[15rem_1fr_1fr] items-center gap-x-3 gap-y-1.5 border-b border-near-black/5 py-2"
+            >
+              <span className="col-span-2 sm:col-span-1 text-near-black [text-wrap:balance]">{row.label}</span>
+              <input
+                className={inputClass}
+                placeholder="$"
+                aria-label={`${row.label}: approximate value`}
+                value={getStr(data, `assets_${row.key}_value`)}
+                onChange={(e) => setField(`assets_${row.key}_value`, e.target.value)}
+              />
+              <input
+                className={inputClass}
+                placeholder="e.g., Schwab"
+                aria-label={`${row.label}: held where`}
+                value={getStr(data, `assets_${row.key}_where`)}
+                onChange={(e) => setField(`assets_${row.key}_where`, e.target.value)}
+              />
+            </div>
+          ))}
         </div>
         <Conditional show={assetsOtherValue.trim() !== ""}>
           <TextField

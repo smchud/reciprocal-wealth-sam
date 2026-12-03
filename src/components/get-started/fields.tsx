@@ -20,12 +20,37 @@ export function RequirementMark({ required }: { required: boolean }) {
   );
 }
 
+/**
+ * Label text with its "*" or "(Optional)" glued to the last word, so the tag
+ * never drops onto a line by itself.
+ */
+export function LabelText({ children, required }: { children: React.ReactNode; required: boolean }) {
+  if (typeof children === "string") {
+    const text = children.trimEnd();
+    const i = text.lastIndexOf(" ");
+    return (
+      <>
+        {i >= 0 ? text.slice(0, i + 1) : ""}
+        <span className="whitespace-nowrap">
+          {i >= 0 ? text.slice(i + 1) : text}
+          <RequirementMark required={required} />
+        </span>
+      </>
+    );
+  }
+  return (
+    <>
+      {children}
+      <RequirementMark required={required} />
+    </>
+  );
+}
+
 /** Label for a group of inputs (a name, a phone, an address). */
 export function GroupLabel({ children, required = false }: { children: React.ReactNode; required?: boolean }) {
   return (
     <label className={labelClass}>
-      {children}
-      <RequirementMark required={required} />
+      <LabelText required={required}>{children}</LabelText>
     </label>
   );
 }
@@ -48,13 +73,13 @@ export function getArr(data: IntakeData, name: string): string[] {
 }
 
 export const inputClass =
-  "w-full min-h-11 rounded-sm border border-near-black/15 bg-white px-3 py-2.5 text-sm text-near-black placeholder:text-stone outline-none transition-colors focus:border-forest";
+  "w-full min-h-11 rounded-sm border border-near-black/15 bg-card px-3 py-2.5 text-sm text-near-black placeholder:text-stone outline-none transition-colors focus:border-forest";
 export const labelClass = "block text-sm font-medium text-near-black mb-1.5";
 export const subLabelClass = "block text-xs font-medium text-stone mb-1.5";
 export const helpClass = "text-xs text-stone mb-3 leading-relaxed";
 export const errorTextClass = "mt-1.5 text-xs text-red-700";
 export const choiceClass =
-  "flex items-start gap-3 rounded-sm border border-near-black/15 bg-white px-3.5 py-3 min-h-11 cursor-pointer transition-colors has-[:checked]:border-deep-forest has-[:checked]:bg-warm-gray";
+  "flex items-start gap-3 rounded-sm border border-near-black/15 bg-card px-3.5 py-3 min-h-11 cursor-pointer transition-colors has-[:checked]:border-deep-forest has-[:checked]:bg-forest-10";
 
 export function FieldWrap({
   name,
@@ -80,8 +105,7 @@ export function FieldWrap({
     <div data-field={name}>
       {label && (
         <label className={labelClass} htmlFor={htmlFor}>
-          {label}
-          <RequirementMark required={isRequired} />
+          <LabelText required={isRequired}>{label}</LabelText>
         </label>
       )}
       {help && <p className={helpClass}>{help}</p>}
@@ -321,7 +345,7 @@ export function ScaleField({
           {options.map((v) => (
             <label
               key={v}
-              className={`flex h-11 w-11 items-center justify-center rounded-sm border border-near-black/15 bg-white text-sm cursor-pointer transition-colors has-[:checked]:bg-deep-forest has-[:checked]:border-deep-forest has-[:checked]:text-white`}
+              className={`flex h-11 w-11 items-center justify-center rounded-sm border border-near-black/15 bg-card text-sm cursor-pointer transition-colors has-[:checked]:bg-deep-forest has-[:checked]:border-deep-forest has-[:checked]:text-white`}
             >
               <input
                 type="radio"
@@ -379,11 +403,11 @@ export function LikertGrid({
       <table className="w-full table-fixed border-collapse text-sm">
         <thead>
           <tr>
-            <th className="sticky top-[136px] z-10 bg-white text-left pb-2 pr-2 font-medium text-near-black border-b border-near-black/10" />
+            <th className="sticky top-[136px] z-10 bg-paper text-left pb-2 pr-2 font-medium text-near-black border-b border-near-black/10" />
             {LIKERT_COLUMNS.map((col) => (
               <th
                 key={col}
-                className="sticky top-[136px] z-10 bg-white w-10 sm:w-16 pb-2 px-0.5 text-center text-[10px] sm:text-[11px] uppercase tracking-wide text-stone font-semibold border-b border-near-black/10"
+                className="sticky top-[136px] z-10 bg-paper w-10 sm:w-16 pb-2 px-0.5 text-center text-[10px] sm:text-[11px] uppercase tracking-wide text-stone font-semibold border-b border-near-black/10"
               >
                 {col}
               </th>
@@ -450,9 +474,9 @@ export function RankOrderField({
         {items.map((item, i) => (
           <li
             key={item.value}
-            className="flex items-center gap-3 rounded-sm border border-near-black/15 bg-white px-3.5 py-3 min-h-11"
+            className="flex items-center gap-3 rounded-sm border border-near-black/15 bg-card px-3.5 py-3 min-h-11"
           >
-            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-warm-gray text-xs font-semibold text-near-black">
+            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-hairline text-xs font-semibold text-near-black">
               {i + 1}
             </span>
             <span className="flex-1 text-sm text-near-black">{item.label}</span>
@@ -462,7 +486,7 @@ export function RankOrderField({
                 onClick={() => move(i, -1)}
                 disabled={i === 0}
                 aria-label={`Move ${item.label} up`}
-                className="flex h-8 w-8 items-center justify-center rounded-sm border border-near-black/15 text-near-black disabled:opacity-30 disabled:cursor-not-allowed hover:bg-warm-gray transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-sm border border-near-black/15 text-near-black disabled:opacity-30 disabled:cursor-not-allowed hover:bg-card transition-colors cursor-pointer"
               >
                 &#8593;
               </button>
@@ -471,7 +495,7 @@ export function RankOrderField({
                 onClick={() => move(i, 1)}
                 disabled={i === items.length - 1}
                 aria-label={`Move ${item.label} down`}
-                className="flex h-8 w-8 items-center justify-center rounded-sm border border-near-black/15 text-near-black disabled:opacity-30 disabled:cursor-not-allowed hover:bg-warm-gray transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-sm border border-near-black/15 text-near-black disabled:opacity-30 disabled:cursor-not-allowed hover:bg-card transition-colors cursor-pointer"
               >
                 &#8595;
               </button>
