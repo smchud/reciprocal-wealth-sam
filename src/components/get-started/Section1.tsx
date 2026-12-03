@@ -11,12 +11,11 @@ import {
   CheckboxGroup,
   Conditional,
   QuestionBlock,
-  labelClass,
+  GroupLabel,
   subLabelClass,
-  helpClass,
   inputClass,
 } from "./fields";
-import { MARITAL_OPTIONS } from "./options";
+import { MARITAL_OPTIONS } from "@/data/get-started-options";
 
 const COUNTRY_OPTIONS = [
   { value: "USA", label: "U.S.A." },
@@ -30,26 +29,25 @@ const COUNTRY_OPTIONS = [
 // clients who have children but would rather not list them. Existing value
 // codes are kept so answers already stored against them still resolve.
 const HAS_CHILDREN_OPTIONS = [
-  { value: "none", label: "None and no plans to have any in the next few years" },
-  { value: "planning", label: "None, but plan to have in the next few years" },
-  { value: "yes_private", label: "Yes, but do not want to share their details" },
-  { value: "yes", label: "Yes and I'd like to share their details" },
+  { value: "none", label: "None, and none planned" },
+  { value: "planning", label: "None yet, but planned in the next few years" },
+  { value: "yes_private", label: "Yes — I'd rather not share details" },
+  { value: "yes", label: "Yes — I'll share details" },
 ];
 
 const HOBBIES_OPTIONS = [
   { value: "golf", label: "Golf" },
   { value: "travel", label: "Travel" },
-  { value: "dining", label: "Dining Out" },
+  { value: "dining", label: "Dining out" },
   { value: "exercise", label: "Exercise" },
-  { value: "live_entertainment", label: "Live Entertainment (music, sports, theater)" },
+  { value: "live_entertainment", label: "Live entertainment (music, sports, theater)" },
   { value: "other", label: "Other" },
 ];
 
-const LIFE_STAGE_OPTIONS = [
-  { value: "building", label: "Building wealth — early/mid career, accumulating assets" },
-  { value: "established", label: "Established — peak earning years, focused on growth and goals" },
-  { value: "preretirement", label: "Pre-retirement — within 10 years of stepping back from work" },
-  { value: "retired", label: "Already retired" },
+const PHONE_TYPE_OPTIONS = [
+  { value: "cell", label: "Cell" },
+  { value: "home", label: "Home" },
+  { value: "work", label: "Work" },
 ];
 
 function detectChildIds(data: IntakeData): number[] {
@@ -67,7 +65,7 @@ interface SectionProps {
   errors: Record<string, string>;
 }
 
-export default function Section1({ data, setField, errors }: SectionProps) {
+export default function Section1({ data, setField }: SectionProps) {
   const [childIds, setChildIds] = useState<number[]>(() => detectChildIds(data));
   const nextChildId = useRef(Math.max(0, ...childIds) + 1);
 
@@ -88,9 +86,7 @@ export default function Section1({ data, setField, errors }: SectionProps) {
   return (
     <div>
       <QuestionBlock>
-        <label className={labelClass}>
-          Your name<span className="text-forest ml-0.5">*</span>
-        </label>
+        <GroupLabel required>Your Name</GroupLabel>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <TextField
             name="first_name"
@@ -98,15 +94,13 @@ export default function Section1({ data, setField, errors }: SectionProps) {
             onChange={setField}
             placeholder="First"
             autoComplete="given-name"
-            error={errors.first_name}
           />
           <TextField
             name="middle_name"
             value={getStr(data, "middle_name")}
             onChange={setField}
-            placeholder="Middle"
+            placeholder="Middle (Optional)"
             autoComplete="additional-name"
-            error={errors.middle_name}
           />
           <TextField
             name="last_name"
@@ -114,20 +108,15 @@ export default function Section1({ data, setField, errors }: SectionProps) {
             onChange={setField}
             placeholder="Last"
             autoComplete="family-name"
-            error={errors.last_name}
           />
         </div>
-        <p className={helpClass + " mt-2"}>
-          Middle name is optional, but if you have one, your full legal middle name helps with
-          account opening and custodial paperwork.
-        </p>
         <div className="mt-4 max-w-[20rem]">
-          <label className={subLabelClass}>Preferred name</label>
           <TextField
             name="preferred_name"
+            label="Preferred Name"
             value={getStr(data, "preferred_name")}
             onChange={setField}
-            placeholder="What we should call you, if different"
+            placeholder="What we should call you"
           />
         </div>
       </QuestionBlock>
@@ -135,7 +124,7 @@ export default function Section1({ data, setField, errors }: SectionProps) {
       <QuestionBlock>
         <TextField
           name="dob"
-          label="Date of birth"
+          label="Date of Birth"
           type="date"
           value={getStr(data, "dob")}
           onChange={setField}
@@ -146,27 +135,22 @@ export default function Section1({ data, setField, errors }: SectionProps) {
       <QuestionBlock>
         <TextField
           name="email"
-          label="Email"
+          label="E-Mail"
           type="email"
           value={getStr(data, "email")}
           onChange={setField}
           autoComplete="email"
-          error={errors.email}
         />
       </QuestionBlock>
 
       <QuestionBlock>
-        <label className={labelClass}>Phone</label>
+        <GroupLabel>Phone</GroupLabel>
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_2fr] gap-3">
           <SelectField
             name="phone_type"
             value={getStr(data, "phone_type") || "cell"}
             onChange={setField}
-            options={[
-              { value: "cell", label: "Cell" },
-              { value: "home", label: "Home" },
-              { value: "work", label: "Work" },
-            ]}
+            options={PHONE_TYPE_OPTIONS}
           />
           <TextField
             name="phone"
@@ -180,12 +164,12 @@ export default function Section1({ data, setField, errors }: SectionProps) {
       </QuestionBlock>
 
       <QuestionBlock>
-        <label className={labelClass}>Home address</label>
+        <GroupLabel>Home Address</GroupLabel>
         <div className="space-y-3">
           <input
             className={inputClass}
             name="address_street"
-            placeholder="Street address"
+            placeholder="Street"
             value={getStr(data, "address_street")}
             onChange={(e) => setField("address_street", e.target.value)}
             autoComplete="address-line1"
@@ -231,43 +215,43 @@ export default function Section1({ data, setField, errors }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="marital_status"
-          label="Marital / partnership status"
+          label="Marital Status"
           value={maritalStatus}
           onChange={setField}
           options={MARITAL_OPTIONS}
         />
         <Conditional show={maritalStatus === "married"}>
-          <label className={labelClass}>Your spouse or partner</label>
+          <GroupLabel>Your Spouse or Partner</GroupLabel>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className={subLabelClass}>First name</label>
+              <label className={subLabelClass}>First Name</label>
               <TextField name="partner_first_name" value={getStr(data, "partner_first_name")} onChange={setField} />
             </div>
             <div>
-              <label className={subLabelClass}>Middle name</label>
+              <label className={subLabelClass}>Middle Name</label>
               <TextField name="partner_middle_name" value={getStr(data, "partner_middle_name")} onChange={setField} />
             </div>
             <div>
-              <label className={subLabelClass}>Last name</label>
+              <label className={subLabelClass}>Last Name</label>
               <TextField name="partner_last_name" value={getStr(data, "partner_last_name")} onChange={setField} />
             </div>
           </div>
           <div className="mt-3 max-w-[20rem]">
-            <label className={subLabelClass}>Preferred name</label>
+            <label className={subLabelClass}>Preferred Name</label>
             <TextField
               name="partner_preferred_name"
               value={getStr(data, "partner_preferred_name")}
               onChange={setField}
-              placeholder="What we should call them, if different"
+              placeholder="What we should call them"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
             <div>
-              <label className={subLabelClass}>Date of birth</label>
+              <label className={subLabelClass}>Date of Birth</label>
               <TextField name="partner_dob" type="date" value={getStr(data, "partner_dob")} onChange={setField} />
             </div>
             <div>
-              <label className={subLabelClass}>Email</label>
+              <label className={subLabelClass}>E-Mail</label>
               <TextField name="partner_email" type="email" value={getStr(data, "partner_email")} onChange={setField} />
             </div>
           </div>
@@ -278,11 +262,11 @@ export default function Section1({ data, setField, errors }: SectionProps) {
           <div className="mt-5">
             <RadioGroup
               name="partner_coclient"
-              label="Will your spouse or partner be a co-client?"
+              label="Will they be a co-client?"
               value={getStr(data, "partner_coclient")}
               onChange={setField}
               options={[
-                { value: "yes", label: "Yes — we'd like to be joint clients" },
+                { value: "yes", label: "Yes — we'll be joint clients" },
                 { value: "no", label: "No — I'll be the sole client" },
               ]}
             />
@@ -293,7 +277,7 @@ export default function Section1({ data, setField, errors }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="has_children"
-          label="Children or other dependents"
+          label="Children or Other Dependents"
           value={hasChildren}
           onChange={setField}
           options={HAS_CHILDREN_OPTIONS}
@@ -307,7 +291,6 @@ export default function Section1({ data, setField, errors }: SectionProps) {
                     <label className={subLabelClass}>Name</label>
                     <TextField
                       name={`child_${id}_name`}
-                      placeholder="Child's name"
                       value={getStr(data, `child_${id}_name`)}
                       onChange={setField}
                     />
@@ -323,7 +306,7 @@ export default function Section1({ data, setField, errors }: SectionProps) {
                   </div>
                 </div>
                 <div className="mt-3">
-                  <label className={subLabelClass}>Current school (or N/A)</label>
+                  <label className={subLabelClass}>School (or N/A)</label>
                   <TextField
                     name={`child_${id}_school`}
                     value={getStr(data, `child_${id}_school`)}
@@ -346,7 +329,7 @@ export default function Section1({ data, setField, errors }: SectionProps) {
               onClick={addChild}
               className="min-h-11 rounded-sm border border-near-black/20 px-4 text-sm text-near-black hover:bg-warm-gray transition-colors"
             >
-              + Add child
+              + Add Child
             </button>
           </div>
         </Conditional>
@@ -355,7 +338,7 @@ export default function Section1({ data, setField, errors }: SectionProps) {
       <QuestionBlock>
         <CheckboxGroup
           name="hobbies"
-          label="Hobbies & passions"
+          label="Hobbies & Passions"
           help="Select all that apply."
           value={hobbies}
           onChange={setField}
@@ -364,21 +347,11 @@ export default function Section1({ data, setField, errors }: SectionProps) {
         <Conditional show={hobbies.includes("other")}>
           <TextField
             name="hobbies_other"
-            label="Please specify"
+            label="Please Specify"
             value={getStr(data, "hobbies_other")}
             onChange={setField}
           />
         </Conditional>
-      </QuestionBlock>
-
-      <QuestionBlock>
-        <RadioGroup
-          name="life_stage"
-          label="Which best describes your current life stage?"
-          value={getStr(data, "life_stage")}
-          onChange={setField}
-          options={LIFE_STAGE_OPTIONS}
-        />
       </QuestionBlock>
     </div>
   );

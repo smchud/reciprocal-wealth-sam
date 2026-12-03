@@ -6,6 +6,8 @@
  * or page source.
  */
 
+import { labelMap, INVESTABLE_ASSETS_OPTIONS } from "@/data/get-started-options";
+
 type IntakeData = Record<string, unknown>;
 
 function str(data: IntakeData, name: string): string {
@@ -116,14 +118,7 @@ export function computeEffortScore(data: IntakeData): EffortScoreResult {
 // never by a numeric dollar threshold.
 
 /** Verbatim option text from Section3.tsx, stored alongside the score for the PDF. */
-const AUM_RANGE_LABEL: Record<string, string> = {
-  lt_500k: "Under $500,000",
-  "500k_1M": "$500,000 – $1,000,000",
-  "1M_2.5M": "$1,000,000 – $2,500,000",
-  "2.5M_5M": "$2,500,000 – $5,000,000",
-  "5M_10M": "$5,000,000 – $10,000,000",
-  gt_10M: "Over $10,000,000",
-};
+const AUM_RANGE_LABEL: Record<string, string> = labelMap(INVESTABLE_ASSETS_OPTIONS);
 
 /** Graded 0-100 AUM score, one fixed value per range - for ranking within a quadrant. */
 const AUM_SCORE_BY_BUCKET: Record<string, number> = {

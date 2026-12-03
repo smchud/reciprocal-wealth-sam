@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import {
   INTAKE_PATHS,
   QUICK_WHY,
+  REQUIRED_BY_STEP,
   SECTION_META,
   type IntakePath,
   type StepId,
@@ -21,7 +22,38 @@ import Section6 from "./Section6";
 import Section7 from "./Section7";
 import { QuickBasics, QuickFinances } from "./QuickSections";
 import ProgressTracker from "./ProgressTracker";
-import { IntakeData, getStr } from "./fields";
+import { FieldErrorsContext, IntakeData, getStr } from "./fields";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function hasValue(data: IntakeData, name: string): boolean {
+  const v = data[name];
+  return Array.isArray(v) ? v.length > 0 : typeof v === "string" && v.trim() !== "";
+}
+
+/** Messages for anything required on this step that is missing or malformed. */
+function stepErrors(step: StepId, data: IntakeData): Record<string, string> {
+  const errs: Record<string, string> = {};
+  for (const name of REQUIRED_BY_STEP[step] ?? []) {
+    if (!hasValue(data, name)) errs[name] = "Required";
+  }
+  const email = getStr(data, "email").trim();
+  if ((REQUIRED_BY_STEP[step] ?? []).includes("email") && email && !EMAIL_PATTERN.test(email)) {
+    errs.email = "Please enter a valid e-mail address.";
+  }
+  const dob = getStr(data, "dob");
+  if ((REQUIRED_BY_STEP[step] ?? []).includes("dob") && dob && new Date(dob).getTime() > Date.now()) {
+    errs.dob = "Please enter a valid date of birth.";
+  }
+  return errs;
+}
+
+function scrollToField(name: string) {
+  // After the render that shows the messages (and any step change's scroll to top).
+  setTimeout(() => {
+    document.querySelector(`[data-field="${name}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 120);
+}
 
 const SECTION_COMPONENTS: Record<string, React.ComponentType<{
   data: IntakeData;
@@ -182,29 +214,31 @@ export default function GetStartedFlow() {
     }
   }
 
-  function validateSection1(): boolean {
-    const required: [string, string][] = [
-      ["first_name", "first name"],
-      ["last_name", "last name"],
-    ];
-    const missing: string[] = [];
-    const nextErrors: Record<string, string> = {};
-    required.forEach(([name, label]) => {
-      if (!getStr(data, name).trim()) {
-        missing.push(label);
-        nextErrors[name] = "Required";
+  // Blocks moving on until this step's required questions are answered. On
+  // submit it also rechecks every earlier step (a draft resumed from before
+  // a question became required) and returns the visitor to the first gap.
+  function validate(): boolean {
+    const steps = currentStep === lastStep ? contentSteps.slice(1, stepIndex + 1) : [currentStep];
+    for (const step of steps) {
+      const errs = stepErrors(step, data);
+      const names = Object.keys(errs);
+      if (names.length === 0) continue;
+      setErrors(errs);
+      if (step !== currentStep) {
+        setStepIndex(contentSteps.indexOf(step));
+        setBanner("A few required questions in this section still need answers.");
+      } else {
+        setBanner("Please answer the questions marked * before continuing.");
       }
-    });
-    setErrors(nextErrors);
-    if (missing.length) {
-      setBanner(`Please enter your ${missing.join(", ")} before continuing.`);
+      scrollToField(names[0]);
       return false;
     }
+    setErrors({});
     return true;
   }
 
   async function goNext() {
-    if ((currentStep === "1" || currentStep === "q1") && !validateSection1()) return;
+    if (!validate()) return;
     setBanner(undefined);
 
     if (saveTimer.current) clearTimeout(saveTimer.current);
@@ -338,16 +372,27 @@ export default function GetStartedFlow() {
             <h2 className="text-[24px] sm:text-[28px] font-serif tracking-[-0.5px] text-near-black">
               {meta.title}
             </h2>
-            <p className={`mt-2 text-sm text-stone max-w-[60ch] ${why ? "mb-5" : "mb-8"}`}>{meta.subtitle}</p>
+            <p className="mt-2 text-sm text-stone">{meta.subtitle}</p>
+            <p className={`mt-1 text-xs text-stone ${why ? "mb-5" : "mb-8"}`}>
+              {(REQUIRED_BY_STEP[currentStep] ?? []).length > 0 ? (
+                <>
+                  <span className="text-forest">*</span> Required
+                </>
+              ) : (
+                "Every question in this section is optional."
+              )}
+            </p>
             {why && (
-              <div className="mb-8 rounded-r-sm border-l-[3px] border-forest bg-forest-10 px-4 py-3 max-w-[60ch]">
+              <div className="mb-8 rounded-r-sm border-l-[3px] border-forest bg-forest-10 px-4 py-3">
                 <p className="text-xs font-semibold text-deep-forest">{why.heading}</p>
                 <p className="mt-1 text-xs text-near-black leading-relaxed">{why.body}</p>
               </div>
             )}
-            {SectionComponent && <SectionComponent data={data} setField={setField} errors={errors} />}
+            <FieldErrorsContext.Provider value={errors}>
+              {SectionComponent && <SectionComponent data={data} setField={setField} errors={errors} />}
+            </FieldErrorsContext.Provider>
             {(path === "quick" || currentStep === "1") && (
-              <p className="mt-2 text-xs text-stone max-w-[60ch] leading-relaxed">
+              <p className="mt-2 text-xs text-stone leading-relaxed">
                 {path === "quick"
                   ? "Have a more complex situation, or a few more minutes? "
                   : "Short on time? "}
@@ -389,7 +434,7 @@ export default function GetStartedFlow() {
                 onClick={openSaveModal}
                 className="hidden sm:inline text-xs text-forest hover:text-deep-forest underline min-h-11"
               >
-                Save & finish later
+                Save & Finish Later
               </button>
             )}
           </div>
@@ -453,7 +498,7 @@ function SaveAndResumeModal({ email: initialEmail, onClose }: { email: string; o
       <div className="w-full max-w-[420px] rounded-sm bg-white p-6 shadow-lg">
         {status === "sent" ? (
           <>
-            <h3 className="text-base font-medium text-near-black">Check your inbox</h3>
+            <h3 className="text-base font-medium text-near-black">Check Your Inbox</h3>
             <p className="mt-2 text-sm text-stone">
               We&rsquo;ve sent a link to {email} — click it any time to pick up where you left off.
             </p>
@@ -467,9 +512,9 @@ function SaveAndResumeModal({ email: initialEmail, onClose }: { email: string; o
           </>
         ) : (
           <>
-            <h3 className="text-base font-medium text-near-black">Save & finish later</h3>
+            <h3 className="text-base font-medium text-near-black">Save & Finish Later</h3>
             <p className="mt-2 text-sm text-stone">
-              We&rsquo;ll email you a link to pick up right where you left off.
+              We&rsquo;ll e-mail you a link to pick up where you left off.
             </p>
             <input
               type="email"
@@ -490,7 +535,7 @@ function SaveAndResumeModal({ email: initialEmail, onClose }: { email: string; o
                 disabled={status === "sending" || !email}
                 className="min-h-11 px-5 text-sm font-medium text-white bg-forest rounded-sm hover:bg-deep-forest disabled:opacity-60 transition-colors cursor-pointer"
               >
-                {status === "sending" ? "Sending…" : "Email me a link"}
+                {status === "sending" ? "Sending…" : "E-Mail Me a Link"}
               </button>
               <button
                 type="button"

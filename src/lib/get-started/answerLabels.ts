@@ -1,3 +1,18 @@
+import {
+  labelMap,
+  CHARITABLE_GIVING_OPTIONS,
+  EMERGENCY_FUND_OPTIONS,
+  EQUITY_PCT_OPTIONS,
+  INCOME_RANGE_OPTIONS,
+  INCOME_STABILITY_OPTIONS,
+  INHERITANCE_MAGNITUDE_OPTIONS,
+  INVESTABLE_ASSETS_OPTIONS,
+  MARITAL_OPTIONS,
+  RETIRE_HORIZON_OPTIONS,
+  SAVINGS_RATE_OPTIONS,
+  TIME_HORIZON_OPTIONS,
+} from "@/data/get-started-options";
+
 /**
  * Human-readable question text and option labels for the founders' PDF
  * summary. Mirrors the copy in src/components/get-started/Section*.tsx -
@@ -58,7 +73,7 @@ export const FIELD_META: Record<string, FieldMeta> = {
   last_name: { label: "Last name" },
   preferred_name: { label: "Preferred name" },
   dob: { label: "Date of birth" },
-  email: { label: "Email" },
+  email: { label: "E-mail" },
   phone_type: { label: "Phone type" },
   phone: { label: "Phone" },
   address_street: { label: "Street address" },
@@ -68,20 +83,14 @@ export const FIELD_META: Record<string, FieldMeta> = {
   address_country: { label: "Country" },
   marital_status: {
     label: "Marital / partnership status",
-    options: {
-      single: "Single",
-      married: "Married or domestic partnership",
-      divorced: "Divorced or separated",
-      widowed: "Widowed",
-      no_say: "Prefer not to say",
-    },
+    options: labelMap(MARITAL_OPTIONS),
   },
   partner_first_name: { label: "Partner first name" },
   partner_middle_name: { label: "Partner middle name" },
   partner_last_name: { label: "Partner last name" },
   partner_preferred_name: { label: "Partner preferred name" },
   partner_dob: { label: "Partner date of birth" },
-  partner_email: { label: "Partner email" },
+  partner_email: { label: "Partner e-mail" },
   partner_phone: { label: "Partner phone" },
   partner_coclient: {
     label: "Will partner be a co-client?",
@@ -131,11 +140,11 @@ export const FIELD_META: Record<string, FieldMeta> = {
     label: "Household income source(s)",
     options: {
       salary: "Salary (W-2)",
-      salary_bonus: "Salary plus annual bonus",
+      salary_bonus: "Annual bonus",
       equity: "Significant equity comp (RSUs, options, ESPP)",
-      self_employed: "Self-employed / 1099 / partnership income",
-      business_owner: "Business owner — distributions / K-1",
-      carry: "Carry / deferred comp",
+      self_employed: "Self-employment (1099)",
+      business_owner: "Business ownership — distributions or K-1",
+      carry: "Carried interest or deferred compensation",
       retired: "Retired — drawing from portfolio / pension / Social Security",
       other: "Other",
     },
@@ -143,51 +152,25 @@ export const FIELD_META: Record<string, FieldMeta> = {
   income_sources_other: { label: "Income source — other, specified" },
   equity_pct: {
     label: "% of compensation as equity",
-    options: { lt_10: "Less than 10%", "10_25": "10–25%", "25_50": "25–50%", gt_50: "More than 50%" },
+    options: labelMap(EQUITY_PCT_OPTIONS),
   },
   income_range: {
     label: "Approximate household annual income (pre-tax)",
-    options: {
-      lt_200: "Under $200,000",
-      "200_350": "$200,000 – $349,999",
-      "350_500": "$350,000 – $499,999",
-      "500_750": "$500,000 – $749,999",
-      "750_1M": "$750,000 – $1,000,000",
-      gt_1M: "Over $1,000,000",
-    },
+    options: labelMap(INCOME_RANGE_OPTIONS),
   },
   income_stability: {
     label: "Expected income stability over the next 5 years",
-    options: {
-      very_stable: "Very stable",
-      mostly_stable: "Mostly stable",
-      variable: "Variable",
-      uncertain: "Uncertain",
-    },
+    options: labelMap(INCOME_STABILITY_OPTIONS),
   },
   retire_horizon: {
     label: "Expected time until stopping full-time work",
-    options: {
-      already: "Already retired",
-      lt_5: "Within 5 years",
-      "5_15": "5–15 years",
-      "15_25": "15–25 years",
-      gt_25: "25+ years",
-      never: "Doesn't plan to fully retire",
-    },
+    options: labelMap(RETIRE_HORIZON_OPTIONS),
   },
 
   // Section 3
   investable_assets: {
     label: "Approximate investable assets",
-    options: {
-      lt_500k: "Under $500,000",
-      "500k_1M": "$500,000 – $1,000,000",
-      "1M_2.5M": "$1,000,000 – $2,500,000",
-      "2.5M_5M": "$2,500,000 – $5,000,000",
-      "5M_10M": "$5,000,000 – $10,000,000",
-      gt_10M: "Over $10,000,000",
-    },
+    options: labelMap(INVESTABLE_ASSETS_OPTIONS),
   },
   assets_other_specify: { label: "Assets — 'Other', specified" },
   liab_mortgage: { label: "Liability — mortgage" },
@@ -196,30 +179,16 @@ export const FIELD_META: Record<string, FieldMeta> = {
   liab_cc: { label: "Liability — credit card debt" },
   emergency_fund: {
     label: "3–6 months of expenses in cash?",
-    options: { yes: "Yes", partial: "Partially", no: "No", unsure: "Not sure" },
+    options: labelMap(EMERGENCY_FUND_OPTIONS),
   },
   cash_balance: { label: "Approximate current cash balance" },
   savings_rate_pretax: {
     label: "% of pre-tax household income saved for retirement annually",
-    options: {
-      lt_5: "Less than 5%",
-      "5_10": "5–10%",
-      "10_20": "10–20%",
-      "20_30": "20–30%",
-      gt_30: "More than 30%",
-      retired: "Retired — drawing rather than saving",
-    },
+    options: labelMap(SAVINGS_RATE_OPTIONS),
   },
   savings_rate_posttax: {
     label: "% of after-tax household income saved annually",
-    options: {
-      lt_5: "Less than 5%",
-      "5_10": "5–10%",
-      "10_20": "10–20%",
-      "20_30": "20–30%",
-      gt_30: "More than 30%",
-      retired: "Retired — drawing rather than saving",
-    },
+    options: labelMap(SAVINGS_RATE_OPTIONS),
   },
   inheritance: {
     label: "Anticipating a meaningful inheritance/gift?",
@@ -233,13 +202,7 @@ export const FIELD_META: Record<string, FieldMeta> = {
   },
   inheritance_magnitude: {
     label: "Approximate inheritance magnitude",
-    options: {
-      lt_250k: "Under $250,000",
-      "250k_1M": "$250,000 – $1,000,000",
-      "1M_5M": "$1,000,000 – $5,000,000",
-      gt_5M: "Over $5,000,000",
-      unknown: "Don't know / prefer not to say",
-    },
+    options: labelMap(INHERITANCE_MAGNITUDE_OPTIONS),
   },
 
   // Section 4
@@ -261,19 +224,13 @@ export const FIELD_META: Record<string, FieldMeta> = {
   priorities_other: { label: "Priorities — other, specified" },
   time_horizon: {
     label: "Time horizon to draw on investments",
-    options: { lt_3: "Less than 3 years", "3_5": "3–5 years", "5_10": "5–10 years", "10_20": "10–20 years", gt_20: "20+ years" },
+    options: labelMap(TIME_HORIZON_OPTIONS),
   },
   major_expenditures: { label: "Anticipated major expenditures" },
   nonprofit_involvement: { label: "Non-profit involvement" },
   charitable_giving: {
     label: "Approximate annual charitable giving",
-    options: {
-      none: "None at the moment",
-      lt_5k: "Under $5,000",
-      "5k_25k": "$5,000 – $25,000",
-      "25k_100k": "$25,000 – $100,000",
-      gt_100k: "Over $100,000",
-    },
+    options: labelMap(CHARITABLE_GIVING_OPTIONS),
   },
 
   // Section 5
@@ -414,7 +371,7 @@ export const FIELD_META: Record<string, FieldMeta> = {
   },
   contact_channel: {
     label: "Preferred communication channel(s)",
-    options: { email: "Email", phone: "Phone", video: "Video call", in_person: "In-person" },
+    options: { email: "E-mail", phone: "Phone", video: "Video call", in_person: "In person" },
   },
   advisor_qualities: {
     label: "What matters in an advisor relationship (up to 3)",

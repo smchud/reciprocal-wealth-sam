@@ -1,3 +1,5 @@
+import { TIME_HORIZON_OPTIONS } from "./get-started-options";
+
 // Value -> label maps for the plain-language recap on the completion screen.
 // Recap only ever echoes the client's own selections back to them verbatim -
 // no scoring or interpretation.
@@ -14,13 +16,9 @@ export const PRIORITIES_LABELS: Record<string, string> = {
   other: "Other",
 };
 
-export const TIME_HORIZON_LABELS: Record<string, string> = {
-  lt_3: "Less than 3 years",
-  "3_5": "3–5 years",
-  "5_10": "5–10 years",
-  "10_20": "10–20 years",
-  gt_20: "20+ years",
-};
+export const TIME_HORIZON_LABELS: Record<string, string> = Object.fromEntries(
+  TIME_HORIZON_OPTIONS.map((o) => [o.value, o.label])
+);
 
 export const SECTION_ORDER = [
   "consent",
@@ -79,6 +77,47 @@ export const INTAKE_PATHS: Record<IntakePath, { label: string; steps: PathStep[]
   },
 };
 
+/**
+ * Questions a visitor must answer before moving on, by step: name, e-mail,
+ * date of birth and the 16 questions the risk score uses. Everything else
+ * is optional and labeled so. Enforced in the browser; the server still
+ * requires only the name, so older drafts can always be submitted.
+ */
+const SCORED_SITUATION = [
+  "time_horizon",
+  "investable_assets",
+  "income_range",
+  "income_stability",
+  "emergency_fund",
+  "savings_rate_pretax",
+  "savings_rate_posttax",
+];
+const SCORED_RISK = [
+  "risk_q32",
+  "risk_q33",
+  "risk_q34",
+  "risk_q36",
+  "risk_q37_1",
+  "risk_q37_2",
+  "risk_q37_3",
+  "risk_q37_4",
+  "risk_q38",
+];
+const CONTACT_BASICS = ["first_name", "last_name", "dob", "email"];
+
+export const REQUIRED_BY_STEP: Partial<Record<StepId, string[]>> = {
+  "1": CONTACT_BASICS,
+  "2": ["income_range", "income_stability"],
+  "3": ["investable_assets", "emergency_fund", "savings_rate_pretax", "savings_rate_posttax"],
+  "4": ["time_horizon"],
+  "6": SCORED_RISK,
+  q1: CONTACT_BASICS,
+  q2: SCORED_SITUATION,
+  q3: SCORED_RISK,
+};
+
+export const REQUIRED_FIELDS: ReadonlySet<string> = new Set(Object.values(REQUIRED_BY_STEP).flat());
+
 export function pathMinutes(path: IntakePath): number {
   return INTAKE_PATHS[path].steps.reduce((sum, s) => sum + s.minutes, 0);
 }
@@ -113,43 +152,38 @@ export const SECTION_META: Record<string, { title: string; subtitle: string }> =
   },
   q2: {
     title: "Your Finances",
-    subtitle: "Rough answers are fine. We'll firm up the details together if we work together.",
+    subtitle: "Rough answers are fine. We'll firm up the details later.",
   },
   q3: {
     title: "Your Comfort With Risk",
-    subtitle:
-      "Most people overestimate how much risk they want when markets are calm and underestimate it when markets fall. Answer for how you'd really react.",
+    subtitle: "No right or wrong answers. Answer for how you'd really react, not how you'd like to.",
   },
   "1": {
     title: "Your Details",
-    subtitle: "Basic information so we can stay in touch and tailor our planning to your life stage.",
+    subtitle: "How to reach you, and who's in your household.",
   },
   "2": {
     title: "Career & Income",
-    subtitle:
-      "Your career shapes income stability, benefits, and often the kind of planning that will move the needle for you.",
+    subtitle: "Your work shapes your income, your benefits and the planning that matters most.",
   },
   "3": {
     title: "Your Financial Picture",
-    subtitle:
-      "Approximate figures are perfectly fine. We'll firm these up together — what matters here is the shape of things.",
+    subtitle: "Rough figures are fine. We'll firm them up together.",
   },
   "4": {
     title: "Your Goals & Time Horizon",
-    subtitle:
-      "What are you actually investing for? Specifics help us match dollars to goals rather than chasing returns in the abstract.",
+    subtitle: "What you're investing for, so we can match dollars to goals.",
   },
   "5": {
     title: "Your Investing Background",
-    subtitle: "This helps us know how much to explain, what to skip, and where you'd like to learn more.",
+    subtitle: "So we know how much to explain and what to skip.",
   },
   "6": {
     title: "How You Think About Risk",
-    subtitle:
-      "There are no right or wrong answers — we're trying to find the portfolio you can live with through good markets and bad. Most people overestimate how much risk they want when markets are calm and underestimate it when markets fall. Honest answers here protect you from yourself.",
+    subtitle: "No right or wrong answers. Answer for how you'd really react, not how you'd like to.",
   },
   "7": {
     title: "How You'd Like to Work With Us",
-    subtitle: "Final stretch — this helps us match the rhythm and style of our relationship to your preferences.",
+    subtitle: "The last section. It helps us match our rhythm and style to yours.",
   },
 };

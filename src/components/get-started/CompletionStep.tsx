@@ -19,41 +19,41 @@ export default function CompletionStep({ data }: { data: IntakeData }) {
       <h2 className="text-[26px] sm:text-[30px] font-serif tracking-[-0.5px] text-near-black leading-tight">
         Thank you, {firstName}.
       </h2>
-      <p className="mt-3 text-sm text-stone leading-relaxed max-w-[56ch]">
+      <p className="mt-3 text-sm text-stone leading-relaxed">
         We&rsquo;ve received your answers.
       </p>
 
       <StatementsInvite />
 
-      {hasRecap && <p className="mt-8 text-sm text-stone">Here&rsquo;s a quick recap of what you told us.</p>}
+      {hasRecap && <p className="mt-8 text-sm text-stone">A quick recap of what you told us.</p>}
 
       {hasRecap && (
         <div className="mt-3 rounded-sm border border-near-black/10 bg-warm-gray/50 p-5 space-y-3 text-sm text-near-black">
           {priorities.length > 0 && (
             <p>
-              <span className="font-medium">Priorities (in order of importance):</span> {priorities.join(", ")}
+              <span className="font-medium">Priorities, in Order:</span> {priorities.join(", ")}
             </p>
           )}
           {topGoal && (
             <p>
-              <span className="font-medium">Most important goal:</span> {topGoal}
+              <span className="font-medium">Most Important Goal:</span> {topGoal}
             </p>
           )}
           {timeHorizon && (
             <p>
-              <span className="font-medium">Time horizon:</span> {timeHorizon}
+              <span className="font-medium">Time Horizon:</span> {timeHorizon}
             </p>
           )}
           {majorExpenditures && (
             <p>
-              <span className="font-medium">Upcoming major expenditures:</span> {majorExpenditures}
+              <span className="font-medium">Major Expenses Planned:</span> {majorExpenditures}
             </p>
           )}
         </div>
       )}
 
-      <h3 className="mt-8 text-base font-medium text-near-black">What happens next</h3>
-      <div className="mt-4 space-y-3 text-sm text-near-black leading-relaxed max-w-[56ch]">
+      <h3 className="mt-8 text-base font-medium text-near-black">What Happens Next</h3>
+      <div className="mt-4 space-y-3 text-sm text-near-black leading-relaxed">
         <p>
           We&rsquo;ll review your responses to determine whether we&rsquo;re likely to be a good fit for one
           another. You&rsquo;ll hear from us either way within two business days.
@@ -82,12 +82,12 @@ function StatementsInvite() {
       aria-labelledby="statements-heading"
     >
       <p className="text-[11px] font-semibold uppercase tracking-wide text-forest">
-        One last step · Optional
+        One Last Step · Optional
       </p>
       <h3 id="statements-heading" className="mt-2 text-[20px] font-serif tracking-[-0.3px] text-near-black">
-        Share a few statements for a <em>bespoke</em> review
+        Share a Few Statements for a <em>Bespoke</em> Review
       </h3>
-      <p className="mt-3 text-sm text-near-black leading-relaxed max-w-[56ch]">
+      <p className="mt-3 text-sm text-near-black leading-relaxed">
         A few recent statements let us review your holdings, what you&rsquo;re paying in expenses, and how well
         your current mix fits the risk tolerance you&rsquo;ve just measured. The more you share, the more we have
         to analyze, and the more comprehensive the review and proposal we can put in front of you to consider.
@@ -103,10 +103,10 @@ function StatementsInvite() {
         rel="noopener noreferrer"
         className="mt-5 inline-flex items-center justify-center min-h-11 px-6 text-sm font-medium text-white bg-forest rounded-sm hover:bg-deep-forest transition-colors"
       >
-        Share statements securely
+        Share Statements Securely
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
-      <p className="mt-3 text-xs text-stone leading-relaxed max-w-[56ch]">
+      <p className="mt-3 text-xs text-stone leading-relaxed">
         Files go straight to a private Reciprocal Wealth, LLC folder that only we can open; it will ask for your
         name so we can match them to you. Feel free to black out account numbers first. We don&rsquo;t need them
         for the review.

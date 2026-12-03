@@ -13,28 +13,10 @@ import {
   Conditional,
   QuestionBlock,
 } from "./fields";
-import { TIME_HORIZON_OPTIONS } from "./options";
+import { TIME_HORIZON_OPTIONS, CHARITABLE_GIVING_OPTIONS } from "@/data/get-started-options";
+import { PRIORITIES_LABELS } from "@/data/get-started-meta";
 
-const PRIORITIES_OPTIONS = [
-  { value: "retire_comfortably", label: "Retire comfortably and on my own timeline" },
-  { value: "retire_early", label: "Retire early or step back from full-time work" },
-  { value: "education", label: "Children's education funding" },
-  { value: "home", label: "Buying or upgrading a home" },
-  { value: "second_home", label: "Buying a second home or investment property" },
-  { value: "business", label: "Starting or investing in a business" },
-  { value: "charity", label: "Charitable giving" },
-  { value: "inheritance_to_kids", label: "Leaving a meaningful inheritance to my children" },
-  { value: "caregiving", label: "Caring for aging parents or other family" },
-  { value: "other", label: "Other" },
-];
-
-const CHARITABLE_GIVING_OPTIONS = [
-  { value: "none", label: "None at the moment" },
-  { value: "lt_5k", label: "Under $5,000" },
-  { value: "5k_25k", label: "$5,000 – $25,000" },
-  { value: "25k_100k", label: "$25,000 – $100,000" },
-  { value: "gt_100k", label: "Over $100,000" },
-];
+const PRIORITIES_OPTIONS: Option[] = Object.entries(PRIORITIES_LABELS).map(([value, label]) => ({ value, label }));
 
 interface SectionProps {
   data: IntakeData;
@@ -62,7 +44,7 @@ export default function Section4({ data, setField }: SectionProps) {
         <Conditional show={priorities.includes("other")}>
           <TextField
             name="priorities_other"
-            label="Please specify"
+            label="Please Specify"
             value={getStr(data, "priorities_other")}
             onChange={setField}
           />
@@ -70,8 +52,8 @@ export default function Section4({ data, setField }: SectionProps) {
         <Conditional show={rankedPriorities.length > 1}>
           <RankOrderField
             name="priorities"
-            label="Rank these in order of importance to you"
-            help="Your #1 priority helps us understand what matters most."
+            label="Rank them in order of importance"
+            help="Use the arrows. Put what matters most at #1."
             items={rankedPriorities}
             onChange={setField}
           />
@@ -81,7 +63,7 @@ export default function Section4({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="time_horizon"
-          label="When will you need to start drawing on the bulk of these investments?"
+          label="When will you start drawing on most of these investments?"
           value={getStr(data, "time_horizon")}
           onChange={setField}
           options={TIME_HORIZON_OPTIONS}
@@ -91,8 +73,8 @@ export default function Section4({ data, setField }: SectionProps) {
       <QuestionBlock>
         <TextAreaField
           name="major_expenditures"
-          label="Are you anticipating any major expenditures in the next 3–5 years? If so, what are they?"
-          help="Home purchase or renovation, tuition, a wedding, a business investment, a sabbatical — anything sizeable enough to plan around."
+          label="Any major expenses planned in the next 3–5 years?"
+          help="A home, tuition, a wedding, a business investment, a sabbatical."
           value={getStr(data, "major_expenditures")}
           onChange={setField}
         />
@@ -101,8 +83,8 @@ export default function Section4({ data, setField }: SectionProps) {
       <QuestionBlock>
         <TextAreaField
           name="nonprofit_involvement"
-          label="Are you or any of your immediate family members involved in any non-profit organizations?"
-          help="Board roles, advisory roles, volunteering. Optional names if you'd like to share."
+          label="Is anyone in your immediate family involved with non-profits?"
+          help="Board, advisory or volunteer roles. Names are welcome."
           value={getStr(data, "nonprofit_involvement")}
           onChange={setField}
         />
@@ -111,7 +93,7 @@ export default function Section4({ data, setField }: SectionProps) {
       <QuestionBlock>
         <RadioGroup
           name="charitable_giving"
-          label="Approximate annual charitable giving"
+          label="Annual Charitable Giving"
           value={getStr(data, "charitable_giving")}
           onChange={setField}
           options={CHARITABLE_GIVING_OPTIONS}

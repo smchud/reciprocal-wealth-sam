@@ -1,5 +1,35 @@
 "use client";
 
+import { createContext, useContext } from "react";
+import { REQUIRED_FIELDS } from "@/data/get-started-meta";
+
+/** Validation messages for the step on screen, keyed by field name. */
+export const FieldErrorsContext = createContext<Record<string, string>>({});
+
+/**
+ * Required fields carry an asterisk; everything else says "(Optional)", so
+ * no visitor has to guess. Driven by REQUIRED_FIELDS unless a label sets it.
+ */
+export function RequirementMark({ required }: { required: boolean }) {
+  return required ? (
+    <span className="text-forest ml-0.5" aria-hidden="true">
+      *
+    </span>
+  ) : (
+    <span className="ml-1 font-normal text-stone">(Optional)</span>
+  );
+}
+
+/** Label for a group of inputs (a name, a phone, an address). */
+export function GroupLabel({ children, required = false }: { children: React.ReactNode; required?: boolean }) {
+  return (
+    <label className={labelClass}>
+      {children}
+      <RequirementMark required={required} />
+    </label>
+  );
+}
+
 export interface Option {
   value: string;
   label: string;
@@ -21,12 +51,13 @@ export const inputClass =
   "w-full min-h-11 rounded-sm border border-near-black/15 bg-white px-3 py-2.5 text-sm text-near-black placeholder:text-stone outline-none transition-colors focus:border-forest";
 export const labelClass = "block text-sm font-medium text-near-black mb-1.5";
 export const subLabelClass = "block text-xs font-medium text-stone mb-1.5";
-export const helpClass = "text-xs text-stone mb-3 max-w-[60ch] leading-relaxed";
+export const helpClass = "text-xs text-stone mb-3 leading-relaxed";
 export const errorTextClass = "mt-1.5 text-xs text-red-700";
 export const choiceClass =
   "flex items-start gap-3 rounded-sm border border-near-black/15 bg-white px-3.5 py-3 min-h-11 cursor-pointer transition-colors has-[:checked]:border-deep-forest has-[:checked]:bg-warm-gray";
 
 export function FieldWrap({
+  name,
   label,
   help,
   error,
@@ -34,6 +65,7 @@ export function FieldWrap({
   htmlFor,
   children,
 }: {
+  name?: string;
   label?: string;
   help?: string;
   error?: string;
@@ -41,12 +73,15 @@ export function FieldWrap({
   htmlFor?: string;
   children: React.ReactNode;
 }) {
+  const errors = useContext(FieldErrorsContext);
+  const isRequired = required ?? (name ? REQUIRED_FIELDS.has(name) : false);
+  error = error ?? (name ? errors[name] : undefined);
   return (
-    <div>
+    <div data-field={name}>
       {label && (
         <label className={labelClass} htmlFor={htmlFor}>
           {label}
-          {required && <span className="text-forest ml-0.5">*</span>}
+          <RequirementMark required={isRequired} />
         </label>
       )}
       {help && <p className={helpClass}>{help}</p>}
@@ -83,8 +118,10 @@ export function TextField({
   error?: string;
   autoComplete?: string;
 }) {
+  const errors = useContext(FieldErrorsContext);
+  error = error ?? errors[name];
   return (
-    <FieldWrap label={label} help={help} error={error} required={required} htmlFor={`f-${name}`}>
+    <FieldWrap name={name} label={label} help={help} error={error} required={required} htmlFor={`f-${name}`}>
       <input
         id={`f-${name}`}
         name={name}
@@ -116,7 +153,7 @@ export function TextAreaField({
   help?: string;
 }) {
   return (
-    <FieldWrap label={label} help={help} htmlFor={`f-${name}`}>
+    <FieldWrap name={name} label={label} help={help} htmlFor={`f-${name}`}>
       <textarea
         id={`f-${name}`}
         name={name}
@@ -146,7 +183,7 @@ export function SelectField({
   help?: string;
 }) {
   return (
-    <FieldWrap label={label} help={help} htmlFor={`f-${name}`}>
+    <FieldWrap name={name} label={label} help={help} htmlFor={`f-${name}`}>
       <select
         id={`f-${name}`}
         name={name}
@@ -180,7 +217,7 @@ export function RadioGroup({
   help?: string;
 }) {
   return (
-    <FieldWrap label={label} help={help}>
+    <FieldWrap name={name} label={label} help={help}>
       <div className="flex flex-col gap-2">
         {options.map((o) => (
           <label key={o.value} className={choiceClass}>
@@ -228,7 +265,7 @@ export function CheckboxGroup({
   }
 
   return (
-    <FieldWrap label={label} help={help}>
+    <FieldWrap name={name} label={label} help={help}>
       <div className="flex flex-col gap-2">
         {options.map((o) => {
           const checked = value.includes(o.value);
@@ -277,7 +314,7 @@ export function ScaleField({
 }) {
   const options = Array.from({ length: steps }, (_, i) => String(i + 1));
   return (
-    <FieldWrap label={label} help={help}>
+    <FieldWrap name={name} label={label} help={help}>
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-xs text-stone min-w-[9ch]">{minLabel}</span>
         <div className="flex gap-2">
@@ -309,7 +346,7 @@ export interface LikertStatement {
   label: string;
 }
 
-const LIKERT_COLUMNS = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
+const LIKERT_COLUMNS = ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"];
 
 export function LikertGrid({
   label,
@@ -324,8 +361,16 @@ export function LikertGrid({
   value: Record<string, string>;
   onChange: (name: string, val: string) => void;
 }) {
+  const errors = useContext(FieldErrorsContext);
+  const allRequired = statements.every((st) => REQUIRED_FIELDS.has(st.name));
+  const missing = statements.some((st) => errors[st.name]);
   return (
-    <FieldWrap label={label} help={help}>
+    <FieldWrap
+      label={label}
+      help={help}
+      required={allRequired}
+      error={missing ? "Please answer each statement." : undefined}
+    >
       {/* No overflow-x-auto wrapper here on purpose: overflow-x:auto implicitly
           makes overflow-y auto too, which turns this div into a scroll
           container and breaks position:sticky against the page scroll.
@@ -347,8 +392,10 @@ export function LikertGrid({
         </thead>
         <tbody>
           {statements.map((st) => (
-            <tr key={st.name} className="border-t border-near-black/10">
-              <td className="py-3 pr-2 text-near-black align-middle">{st.label}</td>
+            <tr key={st.name} data-field={st.name} className="border-t border-near-black/10">
+              <td className={`py-3 pr-2 align-middle ${errors[st.name] ? "text-red-700" : "text-near-black"}`}>
+                {st.label}
+              </td>
               {LIKERT_COLUMNS.map((_, i) => {
                 const v = String(i + 1);
                 return (
@@ -398,7 +445,7 @@ export function RankOrderField({
   }
 
   return (
-    <FieldWrap label={label} help={help}>
+    <FieldWrap name={name} label={label} help={help}>
       <ol className="flex flex-col gap-2">
         {items.map((item, i) => (
           <li
