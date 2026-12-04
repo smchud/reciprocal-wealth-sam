@@ -9,7 +9,7 @@ import { buildCrmNote } from "@/lib/get-started/crmNote";
 import { buildWealthboxCustomFieldValues } from "@/lib/get-started/wealthboxCustomFields";
 import { sendSubmissionSummary } from "@/lib/notify";
 import { syncQuestionnaireContact } from "@/lib/wealthbox";
-import { pushToClientBook } from "@/lib/clientBook";
+import { pushToClientHub } from "@/lib/clientHub";
 import { reportError } from "@/lib/observability";
 
 function log(event: string, data: Record<string, unknown>) {
@@ -113,13 +113,13 @@ export async function POST() {
       reportError("get_started_wealthbox_failed", { draftId: draft.id, message: String(err) }, err);
     }
 
-    // Same submission into the Client Book (the firm's in-house CRM) while
-    // both systems run in parallel. Off until the CLIENT_BOOK_* env vars exist.
+    // Same submission into the Client Hub (the firm's in-house CRM) while
+    // both systems run in parallel. Off until the CLIENT_HUB_* env vars exist.
     try {
       const str = (v: unknown): string => (typeof v === "string" ? v : "");
       const email = str(draft.data.email);
       if (email) {
-        const pushed = await pushToClientBook({
+        const pushed = await pushToClientHub({
           submissionId: String(submission.id),
           path: draft.data.intake_path === "quick" ? "quick" : "full",
           submittedAt: new Date(),
@@ -142,10 +142,10 @@ export async function POST() {
           scoring,
           pdf: pdfBuffer,
         });
-        if (pushed) log("get_started_client_book_pushed", { draftId: draft.id });
+        if (pushed) log("get_started_client_hub_pushed", { draftId: draft.id });
       }
     } catch (err) {
-      reportError("get_started_client_book_failed", { draftId: draft.id, message: String(err) }, err);
+      reportError("get_started_client_hub_failed", { draftId: draft.id, message: String(err) }, err);
     }
   }
 
