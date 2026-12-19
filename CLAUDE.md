@@ -29,6 +29,7 @@ disclosures, copyright lines, and anywhere the entity is named on the site.
 | Warm Gray     | `#F0EFED` | `bg-warm-gray`          | Alternating section backgrounds          |
 | Stone         | `#888780` | `text-stone`            | Secondary text, captions                 |
 | Near Black    | `#1A1A18` | `text-near-black`       | Body text, headlines                     |
+| Gold          | `#CAA756` | `border-gold`           | Founder headshot borders                 |
 
 Tints of Forest Green (`forest-75`, `forest-50`, `forest-25`, `forest-10`) are
 also defined in `src/app/globals.css` for use on dark backgrounds. All tokens
