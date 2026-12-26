@@ -9,6 +9,7 @@ import { buildCrmNote } from "@/lib/get-started/crmNote";
 import { buildWealthboxCustomFieldValues } from "@/lib/get-started/wealthboxCustomFields";
 import { sendSubmissionSummary } from "@/lib/notify";
 import { syncQuestionnaireContact } from "@/lib/wealthbox";
+import { pushToClientHub } from "@/lib/clientHub";
 import { reportError } from "@/lib/observability";
 
 function log(event: string, data: Record<string, unknown>) {
@@ -72,8 +73,9 @@ export async function POST() {
   // stored, so none of these failing should change the response the
   // visitor sees. Each is isolated so one failing doesn't skip the others.
   if (submission) {
+    let pdfBuffer: Buffer | undefined;
     try {
-      const pdfBuffer = await generateSummaryPdf(draft.data, scoring, priorityMatrix, new Date());
+      pdfBuffer = await generateSummaryPdf(draft.data, scoring, priorityMatrix, new Date());
       await sendSubmissionSummary(name, pdfBuffer);
       await markPdfEmailed(submission.id);
     } catch (err) {
@@ -109,6 +111,41 @@ export async function POST() {
       }
     } catch (err) {
       reportError("get_started_wealthbox_failed", { draftId: draft.id, message: String(err) }, err);
+    }
+
+    // Same submission into the Client Hub (the firm's in-house CRM) while
+    // both systems run in parallel. Off until the CLIENT_HUB_* env vars exist.
+    try {
+      const str = (v: unknown): string => (typeof v === "string" ? v : "");
+      const email = str(draft.data.email);
+      if (email) {
+        const pushed = await pushToClientHub({
+          submissionId: String(submission.id),
+          path: draft.data.intake_path === "quick" ? "quick" : "full",
+          submittedAt: new Date(),
+          contact: {
+            firstName: str(draft.data.first_name),
+            middleName: str(draft.data.middle_name) || undefined,
+            lastName: str(draft.data.last_name),
+            email,
+            phone: str(draft.data.phone) || undefined,
+            phoneType: str(draft.data.phone_type) || undefined,
+            address: {
+              street: str(draft.data.address_street),
+              city: str(draft.data.address_city),
+              state: str(draft.data.address_state),
+              zip: str(draft.data.address_zip),
+              country: str(draft.data.address_country),
+            },
+          },
+          questionnaire: buildWealthboxCustomFieldValues(draft.data, scoring),
+          scoring,
+          pdf: pdfBuffer,
+        });
+        if (pushed) log("get_started_client_hub_pushed", { draftId: draft.id });
+      }
+    } catch (err) {
+      reportError("get_started_client_hub_failed", { draftId: draft.id, message: String(err) }, err);
     }
   }
 
