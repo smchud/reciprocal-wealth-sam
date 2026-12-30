@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import CertHeader from "@/components/certificate/CertHeader";
+import CertFooter from "@/components/certificate/CertFooter";
+import CertificateEffects from "@/components/certificate/CertificateEffects";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+import "./certificate.css";
 
 const inter = localFont({
   src: "../fonts/Inter-Variable-latin.woff2",
@@ -62,9 +64,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${gelasio.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans antialiased">
-        <Header />
+        <CertHeader />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <CertFooter />
+        <CertificateEffects />
         <Analytics />
       </body>
     </html>
