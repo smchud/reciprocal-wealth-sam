@@ -330,7 +330,7 @@ html{scroll-behavior:smooth}
 .rwc footer{background:var(--forest)}
 .rwc footer .fine{text-wrap:balance}
 /* hero mark, enlarged with the tightened rings */
-.rwc .gl-hero .m svg{height:29% !important}
+.rwc .gl-hero .m svg{height:47.5% !important}
 /* anchors on every page clear the taller Certificate header */
 main [id]{scroll-margin-top:var(--hdr,140px)}
 
