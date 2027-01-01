@@ -129,6 +129,20 @@ export default function CertificateEffects() {
     const bal = () => {
       balC();
       document.querySelectorAll<HTMLElement>(".rwc .f p.bio").forEach(fit);
+      // footer disclosure: no short last line at any width
+      const fine = document.querySelector<HTMLElement>(".rwc footer p.fine");
+      if (fine) {
+        fine.style.marginLeft = "auto";
+        fine.style.marginRight = "auto";
+        fit(fine);
+        // the copyright line below shares the disclosure's left edge
+        const copy = fine.nextElementSibling as HTMLElement | null;
+        if (copy && copy.matches("p.fine")) {
+          copy.style.maxWidth = fine.style.maxWidth;
+          copy.style.marginLeft = "auto";
+          copy.style.marginRight = "auto";
+        }
+      }
     };
 
     // coin chart and names span the Articles' width
